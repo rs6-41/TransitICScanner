@@ -61,8 +61,8 @@ An application that scans transit IC cards worldwide and retrieves their balance
 | Kagoshima | Rapica / Iwasaki IC Card | jpRapica | Type-F | [Rapica](./doc/cards/jpRapica.md) | ✅ | |
 
 ### Southeast Asia
-
-- Singapore [EZ-Link (CEPAS)](./doc/cards/spEZLink.md) — Balance and transaction scanning in the development card list. EZ-Link balance and history verified with a PaSoRi reader on Mac.
+| Indonesia | [KAI Card](./doc/cards/idKAI.md) | idKAI | Type-F |  | ✅ | |
+| Singapore | [EZ-Link](./doc/cards/spEZLink.md) | spEZLink | Type-A | CEPAS | ✅ | |
 
 ### North America
 
