@@ -59,8 +59,8 @@
 ### 東南アジア
 | 地域 | 名称 | 実装名 | NFC | 規格 | 実装状況 | 備考 |
 | -- | -- | -- | -- | -- | -- | -- |
-| インドネシア | [KAIカード](./doc/cards/idKAI.md) | idKAI | Type-F |  | ✅ | |
-| シンガポール | [EZ-Link](./doc/cards/spEZLink.md) | spEZLink | Type-A | CEPAS | ✅ | |
+| インドネシア | KAIカード | idKAI | Type-F | [KAIカード](./doc/cards/idKAI.md) | ✅ | |
+| シンガポール | EZ-Link | spEZLink | Type-A | [CEPAS](./doc/cards/spEZLink.md) | ✅ | |
 
 ### 北アメリカ
 | 地域 | 名称 | 実装名 | NFC | 規格 | 実装状況 | 備考 |

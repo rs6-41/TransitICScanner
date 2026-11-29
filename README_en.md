@@ -63,8 +63,8 @@ An application that scans transit IC cards worldwide and retrieves their balance
 ### Southeast Asia
 | Region | Name | Implementation ID | NFC | Standard | Status | Notes |
 | -- | -- | -- | -- | -- | -- | -- |
-| Indonesia | [KAI Card](./doc/cards/idKAI.md) | idKAI | Type-F |  | ✅ | |
-| Singapore | [EZ-Link](./doc/cards/spEZLink.md) | spEZLink | Type-A | CEPAS | ✅ | |
+| Indonesia | KAI Card | idKAI | Type-F | [KAI Card](./doc/cards/idKAI.md) | ✅ | |
+| Singapore | EZ-Link | spEZLink | Type-A | [CEPAS](./doc/cards/spEZLink.md) | ✅ | |
 
 ### North America
 
