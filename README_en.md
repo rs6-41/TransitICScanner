@@ -61,6 +61,8 @@ An application that scans transit IC cards worldwide and retrieves their balance
 | Kagoshima | Rapica / Iwasaki IC Card | jpRapica | Type-F | [Rapica](./doc/cards/jpRapica.md) | ✅ | |
 
 ### Southeast Asia
+| Region | Name | Implementation ID | NFC | Standard | Status | Notes |
+| -- | -- | -- | -- | -- | -- | -- |
 | Indonesia | [KAI Card](./doc/cards/idKAI.md) | idKAI | Type-F |  | ✅ | |
 | Singapore | [EZ-Link](./doc/cards/spEZLink.md) | spEZLink | Type-A | CEPAS | ✅ | |
 

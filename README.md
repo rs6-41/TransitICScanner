@@ -57,6 +57,8 @@
 | 鹿児島 | Rapica/いわさきICカード | jpRapica | Type-F | [Rapica](./doc/cards/jpRapica.md) | ✅ | |
 
 ### 東南アジア
+| 地域 | 名称 | 実装名 | NFC | 規格 | 実装状況 | 備考 |
+| -- | -- | -- | -- | -- | -- | -- |
 | インドネシア | [KAIカード](./doc/cards/idKAI.md) | idKAI | Type-F |  | ✅ | |
 | シンガポール | [EZ-Link](./doc/cards/spEZLink.md) | spEZLink | Type-A | CEPAS | ✅ | |
 
