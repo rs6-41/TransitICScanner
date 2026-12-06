@@ -9,9 +9,7 @@ final class CardItemsStore: ObservableObject {
 
 let cardItemsStore = CardItemsStore()
 
-let devCards: [CardInfo] = [
-    spEZLink
-]
+let devCards: [CardInfo] = []
 
 let featureCards: [CardInfo] = []
 
@@ -19,7 +17,7 @@ let relCards: [CardInfo] = [
     jpIC, cnTunion, hkOctopus, twICash, twEasyCard_old, krOneCard,
     jpIC_icsca, jpDoCard, jpOKICA, jpIC_SAPICA, jpIC_IruCa, jpRapica, jpNplus,
     usClipper,
-    idKAI,
+    idKAI, spEZLink,
 ]
 
 extension NFCScannerModel {
