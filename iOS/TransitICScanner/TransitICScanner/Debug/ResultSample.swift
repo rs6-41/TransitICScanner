@@ -10,6 +10,17 @@ func makeSampleResult(model: CardInfo) -> ScanResult? {
     let result = ScanResult(
         balance: sample.balance, isHistory: true, history: sample.history, info: info,
         converter: model.scanOption.converter, isLastHide: false, description: model.scannedDescription,
-        savedAt: Date.now)
+        savedAt: sampleScannedAt)
     return result
+}
+
+/// サンプル結果の読取日時
+///
+/// シミュレータではApp Store用の画面写真に合わせ、ステータスバーの時刻（9:41）に揃える。
+private var sampleScannedAt: Date {
+    #if targetEnvironment(simulator)
+    Calendar.current.date(bySettingHour: 9, minute: 41, second: 0, of: Date.now) ?? Date.now
+    #else
+    Date.now
+    #endif
 }
