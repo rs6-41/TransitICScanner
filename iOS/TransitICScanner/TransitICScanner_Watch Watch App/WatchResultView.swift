@@ -16,7 +16,7 @@ struct WatchResultView: View {
 
                 if let balance = card.balance {
                     if let currency = card.info?.currencyType?.getLocalize(String(balance.balanceText)) {
-                        LabeledContent(LocalizedStringKey("result.history.balance")) {
+                        LabeledContent(LocalizedStringKey("result.info.balance")) {
                             Text(currency)
                         }
                     }
