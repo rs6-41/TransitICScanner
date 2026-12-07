@@ -37,6 +37,19 @@ final class SmartCardManager: ObservableObject {
     func start() {
         stop()
 
+        #if targetEnvironment(simulator)
+        // シミュレータには外部リーダーを接続できないため、接続済みの表示を確認できるよう仮想リーダーを置く。
+        // 読取はScanningButtonがカード定義のサンプル結果で代用する。
+        let simulatedReader = SmartCardReader(
+            id: Self.simulatedReaderID, name: Self.simulatedReaderID, state: .validCard)
+        readers = [simulatedReader]
+        isAvailable = true
+        selectedReaderID = simulatedReader.id
+        if !hasUserSelectedReader {
+            selectedSource = .external
+        }
+        return
+        #else
         // Smart Card Slot Managerを取得
         guard let manager = TKSmartCardSlotManager.default else {
             readers = []
@@ -51,7 +64,13 @@ final class SmartCardManager: ObservableObject {
 
         updateReaders()
         startMonitoring()
+        #endif
     }
+
+    #if targetEnvironment(simulator)
+    /// シミュレータで表示する仮想リーダー名
+    private static let simulatedReaderID = "NFC Reader"
+    #endif
 
     // MARK: - リーダー取得
     private func updateReaders() {
