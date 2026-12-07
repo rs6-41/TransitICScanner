@@ -38,11 +38,13 @@ GitHub Actions は検証だけを行い、署名用の証明書やApp Store Conn
 ### ジョブ構成
 | ジョブ | 内容 | 意図 |
 |---|---|---|
-| 命名・書式・回帰テスト | `check_naming.py`、`swift-format lint --strict`、`git diff --check`、Python回帰テスト | AGENTS.md のコミット前チェックを自動化する |
+| 命名・書式・回帰テスト | `check_naming.py`、`check_duplicate_files.py`、`swift-format lint --strict`、`git diff --check`、Python回帰テスト | AGENTS.md のコミット前チェックを自動化する |
 | ユニットテスト（Dev） | `xcodebuild test`（iOS シミュレータ） | ロジックの回帰を検出する。失敗時だけ xcresult を7日間保存する |
 | ビルド（Widget / Watch_Dev） | `xcodebuild build` | 共有ファイル（`Storage.swift`、`ResultModel.swift` 等）の変更で、他ターゲットのビルドが壊れていないかを見る |
 
 ### 判断と理由
+- **重複ファイルの検査**：リポジトリがiCloud Drive上にあると、同期の競合で `ci 2.yml` のような複製ができ、気づかずコミットされる。#179 では `.github/workflows/ci 2.yml` が混入し、同じ内容のCIが2つ登録された。どちらも `concurrency.group` が `ci-<ref>` で一致するため、PRのジョブが互いに取り消し合った。元ファイルと同じフォルダにある `名前 数字` だけを複製とみなし、`パス 4.png` のような意図した名前は許可する。
+- **mainの署名必須ルール**：ルールセット「Protect main」は全コミットの署名検証を要求し、バイパスできる利用者がいない。CIが成功しても未署名コミットがあればマージできないため、手順は AGENTS.md の「作業・検証・Git」に従う。
 - **ランナー `xcode-27`**：プロジェクトが Xcode 27（`objectVersion = 90`）を前提としており、`macos-26` イメージには Xcode 27 がないため。
 - **アドホック署名（`CODE_SIGN_IDENTITY=-` など）**：`CODE_SIGNING_ALLOWED=NO` で署名をしないと App Group の entitlement が付かない。その状態では `SavedDataModelContainer.makeContainer` で SwiftData が起動時に停止し、テストホストが落ちた。アドホック署名ならチームやプロファイルなしでシミュレータ向けに entitlement を埋め込める。
 - **`env.swift` のダミー生成**：`env.swift` は Git 管理外のためクローン直後はビルドできない。`make_env_swift.sh` で空文字列のダミーを作る（広告は表示されない）。
