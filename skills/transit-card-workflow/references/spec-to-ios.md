@@ -37,6 +37,7 @@ FeliCaは `FeliCaTagReading` に対する1つの読取実装を共有する。IS
 
 ```sh
 python3 skills/transit-card-workflow/scripts/check_naming.py
+python3 skills/transit-card-workflow/scripts/check_duplicate_files.py
 python3 skills/transit-card-workflow/scripts/test_idkai.py
 python3 skills/transit-card-workflow/scripts/test_idkai_identity.py
 python3 skills/transit-card-workflow/scripts/test_widget_compatibility.py
