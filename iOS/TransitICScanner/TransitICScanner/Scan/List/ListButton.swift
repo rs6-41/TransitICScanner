@@ -175,7 +175,7 @@ struct ScanningButton: View {
         Button(action: startScan) {
             ListButtonInner(item: item)
         }
-        .disabled(Self.usesSimulatedScan && smartCardManager.selectedSource != .external && item.sample == nil)
+        .disabled(Self.usesSimulatedScan && item.sample == nil)
         .onChange(of: model.result) {
             // 読取結果を呼び出し元へ渡したら消しておく（同じカードを続けて読めるように）
             guard let result = model.result else { return }
@@ -202,10 +202,11 @@ struct ScanningButton: View {
     private func startScan() {
         errorMessage = nil
 
-        if smartCardManager.selectedSource == .external {
-            scanWithExternalReader()
-        } else if Self.usesSimulatedScan {
+        // シミュレータの外部リーダーは仮想のため、どちらの読取方式でもサンプル結果で代用する
+        if Self.usesSimulatedScan {
             simulateScan()
+        } else if smartCardManager.selectedSource == .external {
+            scanWithExternalReader()
         } else if NFCTagReaderSession.readingAvailable {
             model.scanError = nil
             model.readerSetup()

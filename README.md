@@ -57,8 +57,10 @@
 | 鹿児島 | Rapica/いわさきICカード | jpRapica | Type-F | [Rapica](./doc/cards/jpRapica.md) | ✅ | |
 
 ### 東南アジア
-
-- シンガポール [EZ-Link（CEPAS）](./doc/cards/spEZLink.md) — 開発用一覧に残高・取引履歴の読み取りを実装。EZ-Linkの残高と履歴はMacのPaSoRiで確認済み。
+| 地域 | 名称 | 実装名 | NFC | 規格 | 実装状況 | 備考 |
+| -- | -- | -- | -- | -- | -- | -- |
+| インドネシア | KAIカード | idKAI | Type-F | [KAIカード](./doc/cards/idKAI.md) | ✅ | |
+| シンガポール | EZ-Link | spEZLink | Type-A | [CEPAS](./doc/cards/spEZLink.md) | ✅ | |
 
 ### 北アメリカ
 | 地域 | 名称 | 実装名 | NFC | 規格 | 実装状況 | 備考 |
