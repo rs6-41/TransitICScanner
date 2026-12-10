@@ -26,11 +26,14 @@ TransitICScanner/
 ├── doc/
 │   ├── cards/<カードID>.md      … カードごとの仕様書（サービスコード、ブロック形式など）
 │   └── dev/                     … 開発ドキュメント（このファイル、CI/CDの設計メモ `CI.md` を含む）
-├── resource/card/<カードID>/    … カード券面画像の元データ（アプリには Assets.xcassets 経由で取り込む）
+├── resource/
+│   ├── card/<カードID>/         … カード券面画像の元データ（アプリには Assets.xcassets 経由で取り込む）
+│   └── app-icon/AppIcon.psd      … アプリアイコンの編集用元データ
+├── localization/                … 翻訳CSVと文字列カタログの同期スクリプト
 ├── skills/                      … カード開発・翻訳スキル、テンプレート、検証ツール
-├── AppIcon.psd                  … アプリアイコンの元データ
 ├── package.json / .cz-adapter.js … コミットメッセージ用 Commitizen 設定
 ├── .github/workflows/ci.yml     … GitHub Actions（命名・書式・回帰テスト、ユニットテスト、Widget/Watchビルド）
+├── iOS/AppStoreScreenshots/      … 言語別のApp Store提出画像と加工前の画像（raw/）
 └── iOS/TransitICScanner/
     ├── TransitICScanner.xcodeproj/
     ├── TransitICScanner/                 … アプリ本体（iOS / Mac Catalyst）※一部を Widget・Watch と共有
@@ -371,4 +374,4 @@ Widget は SwiftData を直接読みません。アプリ側が保存時に `Wid
 | 綴りの揺れ | ローカライズキーのみ残っている：`*.scand.description`、`cardList.reader.enptyReader`、`issue.jp.miyazaki.*`（icsca。値は宮城県仙台市として正しい） |
 | テスト | Python経由のSwift回帰テストあり。XcodeテストターゲットとCIはない |
 | リポジトリの場所 | iCloud Drive 上にあると `.git` が破損するおそれがあるため、iCloud の外に置くことを推奨 |
-| `AppIcon.psd` | 8.5MB のバイナリを直接管理している（Git LFS への移行を検討） |
+| `resource/app-icon/AppIcon.psd` | 8.5MB のバイナリを直接管理している（Git LFS への移行を検討） |
