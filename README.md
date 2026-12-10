@@ -8,6 +8,9 @@
 [![macOS 26.4+](https://img.shields.io/badge/macOS-26.4%2B-blue?logo=apple&logoColor=white)](#プラットフォーム)
 [![App Store](https://img.shields.io/badge/App_Store-Download-0D96F6?logo=appstore&logoColor=white)](https://apps.apple.com/app/id6812794719)
 [![CI](https://img.shields.io/github/actions/workflow/status/rs6-41/TransitICScanner/ci.yml?branch=main&label=CI&logo=github)](https://github.com/rs6-41/TransitICScanner/actions/workflows/ci.yml)
+[![CodeRabbit Pull Request Reviews](https://img.shields.io/coderabbit/prs/github/rs6-41/TransitICScanner)](https://github.com/rs6-41/TransitICScanner/pulls?q=is%3Apr+reviewed-by%3Acoderabbitai%5Bbot%5D)
+[![GitHub contributors](https://img.shields.io/github/contributors/rs6-41/TransitICScanner)](https://github.com/rs6-41/TransitICScanner/graphs/contributors)
+[![License: AGPL-3.0](https://img.shields.io/github/license/rs6-41/TransitICScanner)](./LICENSE)
 
 全世界の交通系ICをスキャンできるアプリ
 
