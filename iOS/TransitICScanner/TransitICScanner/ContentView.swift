@@ -6,8 +6,7 @@ import GoogleMobileAds
 import AdSupport
 import AppTrackingTransparency
 
-// 現時点では購入オプションを非表示
-var adDeleteDisplay = false
+var adDeleteDisplay = true
 
 final class AdsModel: ObservableObject {
     @Published var isDeleteAdsSheet = false

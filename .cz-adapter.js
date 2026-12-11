@@ -7,7 +7,11 @@ const emojiChoices = [
   { name: '♻️  Refactoring / コード整理', value: '♻️' },
   { name: '💄 UI/Design changes / UI・デザインの変更', value: '💄' },
   { name: '⚡️ Improve Performance / パフォーマンス改善', value: '⚡️' },
-  { name: '✅ Add/Fix Test / テストの追加・修正', value: '✅' }
+  { name: '✅ Add/Fix Test / テストの追加・修正', value: '✅' },
+  { name: '🌐 Localization / ローカライズ', value: '🌐' },
+  { name: '👷 CI Changes / CIの追加・変更', value: '👷' },
+  { name: '🔧 Tooling & Configuration / 開発ツール・設定の変更', value: '🔧' },
+  { name: '🔀 Merge & Conflict Resolution / マージ・コンフリクト解消', value: '🔀' }
 ];
 
 module.exports = {

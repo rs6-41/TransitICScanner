@@ -1,0 +1,37 @@
+[
+  {
+    "region": "東アジア",
+    "cards": [
+      "全国相互利用カード（Suica、PASMO、ICOCA等）",
+      "China T-Union",
+      "Octopus（八達通）",
+      "icash 2.0",
+      "OneCard AllPass"
+    ]
+  },
+  {
+    "region": "日本（地方）",
+    "cards": [
+      "SAPICA",
+      "icsca",
+      "DoCard/Asaca",
+      "IruCa",
+      "エヌタス",
+      "Rapica/いわさきICカード",
+      "OKICA"
+    ]
+  },
+  {
+    "region": "東南アジア",
+    "cards": [
+      "EZ-Link",
+      "Kartu Multi Trip"
+    ]
+  },
+  {
+    "region": "北アメリカ",
+    "cards": [
+      "Clipper"
+    ]
+  }
+]
