@@ -11,44 +11,41 @@ var activeNativeAdUnitID = NativeUnitID
 final class NativeAdManager: NSObject, ObservableObject {
     @Published private(set) var ad: NativeAd?
     @Published private(set) var loadCompleted = false
+    @Published private(set) var nextRequest: ContinuousClock.Instant?
 
     private var adLoader: AdLoader?
+
+    private let clock = ContinuousClock()
+
+    func reset() {
+        adLoader = nil
+        nextRequest = nil
+        ad = nil
+        loadCompleted = false
+    }
 
     func loadAd() {
         guard AdConsentManager.shared.canRequestAds else {
             return
         }
 
-        guard adLoader == nil, !loadCompleted else {
+        guard adLoader == nil, nextRequest.map({ clock.now >= $0 }) ?? true else {
             return
         }
 
-        let imageOptions =
-            NativeAdImageAdLoaderOptions()
-
-        imageOptions.isImageLoadingDisabled = true
-        imageOptions.shouldRequestMultipleImages = false
-
-        let mediaOptions =
-            NativeAdMediaAdLoaderOptions()
-
-        mediaOptions.mediaAspectRatio = .square
+        ad = nil
 
         let viewOptions =
             NativeAdViewAdOptions()
 
         viewOptions.preferredAdChoicesPosition =
-            .bottomRightCorner
+            .topRightCorner
 
         let loader = AdLoader(
             adUnitID: activeNativeAdUnitID,
             rootViewController: nil,
             adTypes: [.native],
-            options: [
-                imageOptions,
-                mediaOptions,
-                viewOptions,
-            ]
+            options: [viewOptions]
         )
 
         loader.delegate = self
@@ -63,12 +60,12 @@ extension NativeAdManager: NativeAdLoaderDelegate {
         _ adLoader: AdLoader,
         didReceive nativeAd: NativeAd
     ) {
-        nativeAd.delegate = self
-
-        DispatchQueue.main.async { [weak self] in
-            self?.ad = nativeAd
-            self?.loadCompleted = true
+        guard self.adLoader === adLoader else {
+            return
         }
+        ad = nativeAd
+        nextRequest = clock.now.advanced(by: .seconds(3600))
+        loadCompleted = true
     }
 
     func adLoader(
@@ -79,40 +76,16 @@ extension NativeAdManager: NativeAdLoaderDelegate {
         Log.error("Native ad load failed (\(loadError.domain), \(loadError.code))")
         Log.debug(loadError.localizedDescription)
 
-        DispatchQueue.main.async { [weak self] in
-            self?.loadCompleted = true
+        guard self.adLoader === adLoader else {
+            return
         }
-    }
-}
-
-extension NativeAdManager: NativeAdDelegate {
-    func nativeAdDidRecordImpression(
-        _ nativeAd: NativeAd
-    ) {
+        nextRequest = clock.now.advanced(by: .seconds(60))
+        loadCompleted = true
     }
 
-    func nativeAdDidRecordClick(
-        _ nativeAd: NativeAd
-    ) {
-    }
-
-    func nativeAdWillPresentScreen(
-        _ nativeAd: NativeAd
-    ) {
-    }
-
-    func nativeAdWillDismissScreen(
-        _ nativeAd: NativeAd
-    ) {
-    }
-
-    func nativeAdDidDismissScreen(
-        _ nativeAd: NativeAd
-    ) {
-    }
-
-    func nativeAdWillLeaveApplication(
-        _ nativeAd: NativeAd
-    ) {
+    func adLoaderDidFinishLoading(_ adLoader: AdLoader) {
+        if self.adLoader === adLoader {
+            self.adLoader = nil
+        }
     }
 }
