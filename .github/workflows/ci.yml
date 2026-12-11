@@ -43,6 +43,10 @@ jobs:
       - name: 命名規則
         run: python3 skills/transit-card-workflow/scripts/check_naming.py
 
+      # iCloud Drive・Finderの複製（例：ci 2.yml）は、ワークフローの二重実行や不要な差分の原因になる。
+      - name: 重複ファイル
+        run: python3 skills/transit-card-workflow/scripts/check_duplicate_files.py
+
       - name: Swift書式
         run: |
           git ls-files -z '*.swift' \
@@ -75,6 +79,7 @@ jobs:
           python3 skills/transit-card-workflow/scripts/test_idkai_identity.py
           python3 skills/transit-card-workflow/scripts/test_widget_compatibility.py
           python3 skills/transit-localization/scripts/test_check_xcstrings.py
+          python3 skills/transit-card-workflow/scripts/test_check_duplicate_files.py
 
   unit-tests:
     name: ユニットテスト（Dev）

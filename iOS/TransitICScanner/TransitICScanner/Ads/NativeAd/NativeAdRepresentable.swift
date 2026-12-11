@@ -1,73 +1,25 @@
-import SwiftUI
-#if !targetEnvironment(macCatalyst)
 import GoogleMobileAds
-#endif
+import SwiftUI
 
 struct NativeAdRepresentable: UIViewRepresentable {
-
     let nativeAd: NativeAd
-    @Binding var size: CGSize
-    func makeCoordinator() -> Coordinator {
-        Coordinator()
-    }
-    func makeUIView(
-        context: Context
-    ) -> NativeAdContainerView {
+
+    func makeUIView(context: Context) -> NativeAdContainerView {
         let view = NativeAdContainerView()
-        view.onSizeChanged = { newSize in
-            guard newSize.width > 0,
-                newSize.height > 0
-            else {
-                return
-            }
-            guard abs(size.width - newSize.width) > 0.5 || abs(size.height - newSize.height) > 0.5 else {
-                return
-            }
-            DispatchQueue.main.async {
-                size = newSize
-            }
-        }
-        context.coordinator.configure(
-            view: view,
-            nativeAd: nativeAd
-        )
+        view.configure(with: nativeAd)
         return view
     }
-    func updateUIView(
-        _ uiView: NativeAdContainerView,
-        context: Context
-    ) {
-        uiView.onSizeChanged = { newSize in
-            guard newSize.width > 0,
-                newSize.height > 0
-            else {
-                return
-            }
-            guard abs(size.width - newSize.width) > 0.5 || abs(size.height - newSize.height) > 0.5 else {
-                return
-            }
-            DispatchQueue.main.async {
-                size = newSize
-            }
-        }
-        context.coordinator.configure(
-            view: uiView,
-            nativeAd: nativeAd
-        )
+
+    func updateUIView(_ uiView: NativeAdContainerView, context: Context) {
+        uiView.configure(with: nativeAd)
     }
-    final class Coordinator {
-        private weak var configuredView: NativeAdContainerView?
-        private weak var configuredAd: NativeAd?
-        func configure(
-            view: NativeAdContainerView,
-            nativeAd: NativeAd
-        ) {
-            guard configuredView !== view || configuredAd !== nativeAd else {
-                return
-            }
-            configuredView = view
-            configuredAd = nativeAd
-            view.configure(with: nativeAd)
-        }
+
+    func sizeThatFits(
+        _ proposal: ProposedViewSize,
+        uiView: NativeAdContainerView,
+        context: Context
+    ) -> CGSize? {
+        guard let width = proposal.width, width > 0, width.isFinite else { return nil }
+        return uiView.fittingSize(for: width)
     }
 }
