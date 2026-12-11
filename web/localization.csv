@@ -1,0 +1,80 @@
+key,ja,en
+brand,世界IC残高確認,AsiaTrainCard
+description,世界IC残高確認（AsiaTrainCard）は、日本や海外の交通系ICカードの残高・利用履歴を確認できるアプリです。,AsiaTrainCard lets you check balances and transaction history on transit cards from Japan and around the world.
+navigation,サイト内,Site navigation
+language,表示言語,Display language
+nav-ipad,iPad・外部リーダー,iPad & external readers
+nav-widget,ウィジェット,Widget
+cards,対応カード,Supported cards
+guide,使い方,How to use
+faq,よくある質問,FAQ
+see-cards,対応カードを見る,See supported cards
+ios-requirement,iOS 26.4以降 · NFCが必要です,iOS 26.4 or later · NFC required
+ipad-description,対応する外部ICカードリーダーを接続し、カードをリーダーに置くだけ。残高や利用履歴を大きな画面で確認できます。,Connect a compatible external reader and place your card on it to see your balance and transaction history on a larger screen.
+watch-description,読み取った残高はiCloudで同期され、Apple Watchのアプリでも手元で確認できます。,Scanned balances sync through iCloud so you can check them on your Apple Watch.
+watch-requirement,iPhone、iPad、またはMacでスキャンしたカードのみ表示されます。,"Only cards scanned on an iPhone, iPad, or Mac appear on Apple Watch."
+widget-description,ホーム画面にウィジェットを追加すると、アプリを開かずに、最後に読み取ったカードの残高を確認できます。,Add the widget to your Home Screen to see your last scanned balances without opening the app.
+open-source,オープンソースで開発中,Open-source development
+open-source-description,世界IC残高確認のソースコードは、AGPL-3.0でGitHubに公開しています。不具合の報告や改善提案で開発に参加できます。,AsiaTrainCard is available on GitHub under the AGPL-3.0 license. You can contribute by reporting bugs or suggesting improvements.
+view-github,GitHubで見る,View on GitHub
+cards-description,カードの種類によって、読み取れる情報は異なります。,The information available depends on the card.
+cards-noscript,対応カードの一覧を表示するにはJavaScriptを有効にしてください。,Enable JavaScript to see the list of supported cards.
+cards-caption,地域別の主な対応カード,Major supported cards by region
+region,地域,Region
+card,カード,Cards
+cards-details,GitHubで対応状況の詳細を見る,See full compatibility details on GitHub
+guide-iphone,iPhoneでの使い方,On iPhone
+guide-desktop,Mac・iPadでの使い方,On Mac and iPad
+start-scan,スキャンを始める,Start scanning
+start-scan-description,アプリを開き、スキャン画面から読み取りを開始します。,Open the app and start a scan from the scan screen.
+hold-card,カードをかざす,Hold your card near the iPhone
+hold-card-description,カードを1枚取り出し、iPhoneの上端付近に当てたまま待ちます。,Take out one card and hold it near the top of your iPhone until the scan finishes.
+check-balance,残高を確認する,Check your balance
+iphone-balance-description,読み取り結果に残高が表示されます。カードによっては利用履歴も確認できます。,Your balance appears in the scan results. Some cards also show transaction history.
+connect-reader,リーダーを接続する,Connect a reader
+connect-reader-description,対応するCCID方式の外部ICカードリーダーを、MacまたはiPadのUSBポートに接続します。,Connect a compatible CCID card reader to a USB port on your Mac or iPad.
+scan-card,カードを読み取る,Scan your card
+scan-card-description,アプリのスキャン画面を開き、カードを1枚リーダーに置きます。リーダーの選択画面が表示された場合は、接続した機器を選びます。,"Open the scan screen and place one card on the reader. If prompted, select your connected reader."
+desktop-balance-description,読み取り結果で残高を確認します。カードによっては利用履歴も表示されます。,Check your balance in the scan results. Some cards also show transaction history.
+reader-question,対応するカードリーダーは？,Which card readers are supported?
+reader-answer,CCID対応のICカードリーダーに対応しています。詳細は,"The app supports CCID card readers. For details, see "
+apple-site,AppleのWebサイト,Apple’s website
+reader-answer-end,をご確認ください,.
+scan-question,カードを読み取れないときは？,What if my card won’t scan?
+scan-answer,対応カードを確認し、ケースや財布からカードを1枚取り出してお試しください。MIFARE ClassicのカードはiPhone内蔵のNFCリーダーでは読み取れません。,Check the supported cards list and try scanning one card outside your case or wallet. The iPhone’s built-in NFC reader cannot read MIFARE Classic cards.
+old-cards,一部の旧世代カードは対応していない場合がございます。,Some older cards may be unsupported.
+feedback-question,どこからフィードバックできますか？,Where can I share feedback?
+issues,GitHubのIssues,GitHub Issues
+feedback-answer,から報告できます。, is where you can report an issue or suggest an improvement.
+back-to-top,ページの先頭へ ↑,Back to top ↑
+design-credit,デザイン：,Design: 
+design-system,デジタル庁デザインシステム,Digital Agency Design System
+trademarks,記載されている会社名・製品名・サービス名などは、各社の商標または登録商標です。,"Company, product, and service names are trademarks or registered trademarks of their respective owners."
+hero-title,"世界中のICカード
+残高を確認",Check transit card balances worldwide
+hero-description,"旅行でも、出張先でも、普段使いも。
+これひとつで、世界中の交通カード残高を確認できます。","One app for your daily commute, business trips, and holidays."
+ipad-title,"外部リーダー対応
+iPadやMacでも",Card readers for iPad and Mac
+ipad-requirement,"macOS 26.4・iPadOS 26.4以降
+CCID対応のICカードリーダーが必要です","macOS 26.4 or iPadOS 26.4 or later
+A CCID card reader is required"
+watch-title,"Apple Watch連携
+残高をひと目で",Balances on Apple Watch
+widget-title,"ホーム画面から、
+すぐに残高を確認",Balances on your Home Screen
+store-alt,App Storeからダウンロード,Download on the App Store
+iphone-alt,Suicaの残高1099円と直近の利用履歴を表示した画面,"iPhone showing a Suica balance of ¥1,099 and recent transactions"
+ipad-alt,横向きのiPadでカード一覧とSuicaの残高・履歴を並べて表示した画面,Landscape iPad showing a card list alongside the Suica balance and transaction history
+watch-alt,Apple Watchで交通系ICカードの残高1099円と読み取り日時を表示した画面,"Apple Watch showing a transit card balance of ¥1,099 and the scan time"
+widget-alt,交通系ICカード、T-Union、EZ-Link、One Card All Passの残高を一覧表示したウィジェット,"Widget listing balances for a transit IC card, T-Union, EZ-Link, and One Card All Pass"
+cards-loading,対応カードを読み込んでいます。,Loading supported cards…
+cards-error,対応カードの一覧を読み込めませんでした。下のリンクから対応状況を確認できます。,Could not load the list of supported cards. Use the link below for compatibility details.
+東アジア,東アジア,East Asia
+日本（地方）,日本（地方）,Japan (regional cards)
+東南アジア,東南アジア,Southeast Asia
+米国,米国,United States
+全国相互利用カード（Suica、PASMO、ICOCA等）,全国相互利用カード（Suica、PASMO、ICOCA等）,"Nationwide interoperable cards (Suica, PASMO, ICOCA, etc.)"
+Octopus（八達通）,Octopus（八達通）,Octopus
+エヌタス,エヌタス,N+
+Rapica/いわさきICカード,Rapica/いわさきICカード,Rapica / Iwasaki IC Card

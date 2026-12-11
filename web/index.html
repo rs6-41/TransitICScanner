@@ -3,49 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="世界IC残高確認（AsiaTrainCard）は、日本や海外の交通系ICカードの残高・利用履歴を確認できるアプリです。">
-  <title>世界IC残高確認</title>
+  <meta name="description" content="世界IC残高確認（AsiaTrainCard）は、日本や海外の交通系ICカードの残高・利用履歴を確認できるアプリです。" data-i18n-content="description">
+  <title data-i18n="brand">世界IC残高確認</title>
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="stylesheet" href="vendor/dads/global.css">
   <link rel="stylesheet" href="vendor/dads/button.css">
   <link rel="stylesheet" href="vendor/dads/accordion.css">
   <link rel="stylesheet" href="site.css">
+  <script src="localization.js" defer></script>
   <script src="cards.js" defer></script>
 </head>
 <body id="top">
   <header class="header">
     <div class="wrap header-inner">
-      <a class="brand" href="#top"><img src="assets/icon.png" width="36" height="36" alt="">世界IC残高確認</a>
-      <!--
-      <nav aria-label="サイト内"><ul>
-        <li><a href="#ipad">iPad・外部リーダー</a></li>
-        <li><a href="#watch">Apple Watch</a></li>
-        <li><a href="#widget">ウィジェット</a></li>
-        <li><a href="#cards">対応カード</a></li>
-        <li><a href="#guide">使い方</a></li>
-        <li><a href="#faq">よくある質問</a></li>
-      </ul></nav>
-      -->
+      <a class="brand" href="#top"><img src="assets/icon.png" width="36" height="36" alt=""><span data-i18n="brand">世界IC残高確認</span></a>
+      <nav aria-label="言語" data-i18n-aria-label="navigation">
+        <select id="site-language" class="language-picker" aria-label="表示言語" data-i18n-aria-label="language" disabled>
+          <option value="ja" lang="ja">日本語</option>
+          <option value="en" lang="en">English</option>
+        </select>
+      </nav>
     </div>
   </header>
   <main id="main" tabindex="-1">
     <section class="hero" aria-labelledby="intro">
       <div class="wrap hero-inner">
         <div>
-          <p class="product">世界IC残高確認</p>
-          <h1 id="intro">世界中のICカード<br>残高を確認</h1>
-          <p class="intro">旅行でも、出張先でも、普段使いも。<br class="desktop-break">これひとつで、世界中の交通カード残高を確認できます。</p>
+          <p class="product"><span data-i18n="brand">世界IC残高確認</span></p>
+          <h1 id="intro"><span data-i18n="hero-title">世界中のICカード<br>残高を確認</span></h1>
+          <p class="intro"><span data-i18n="hero-description">旅行でも、出張先でも、普段使いも。<br class="desktop-break">これひとつで、世界中の交通カード残高を確認できます。</span></p>
           <div class="actions">
             <a class="app-store-badge" href="https://apps.apple.com/jp/app/id6812794719" target="_blank">
-              <img src="assets/app-store-badge-ja.svg" alt="App Storeからダウンロード" width="109" height="40">
+              <img src="assets/app-store-badge-ja.svg" alt="App Storeからダウンロード" data-i18n-alt="store-alt" width="109" height="40">
+              <span class="app-store-label" data-i18n="store-alt">App Storeからダウンロード</span>
             </a>
-            <a class="dads-button" data-type="outline" data-size="lg" href="#cards">対応カードを見る</a>
+            <a class="dads-button" data-type="outline" data-size="lg" href="#cards"><span data-i18n="see-cards">対応カードを見る</span></a>
           </div>
-          <p class="requirement">iOS 26.4以降 · NFCが必要です</p>
+          <p class="requirement"><span data-i18n="ios-requirement">iOS 26.4以降 · NFCが必要です</span></p>
         </div>
         <figure class="device-figure">
           <div class="iphone">
-            <img class="device-screen" src="assets/balance.png" alt="Suicaの残高1099円と直近の利用履歴を表示した画面">
+            <img class="device-screen" src="assets/balance.png" alt="Suicaの残高1099円と直近の利用履歴を表示した画面" data-i18n-alt="iphone-alt">
             <img class="device-frame" src="assets/iphone-frame.png" alt="" width="1003" height="2048">
           </div>
         </figure>
@@ -54,13 +52,13 @@
     <section id="ipad" class="feature-hero" aria-labelledby="ipad-title">
       <div class="wrap hero-inner">
         <div>
-          <h2 id="ipad-title">外部リーダー対応<br>iPadやMacでも</h2>
-          <p class="intro">対応する外部ICカードリーダーを接続し、カードをリーダーに置くだけ。残高や利用履歴を大きな画面で確認できます。</p>
-          <p class="requirement">macOS 26.4・iPadOS 26.4以降 <br> CCID対応のICカードリーダーが必要です</p>
+          <h2 id="ipad-title"><span data-i18n="ipad-title">外部リーダー対応<br>iPadやMacでも</span></h2>
+          <p class="intro"><span data-i18n="ipad-description">対応する外部ICカードリーダーを接続し、カードをリーダーに置くだけ。残高や利用履歴を大きな画面で確認できます。</span></p>
+          <p class="requirement"><span data-i18n="ipad-requirement">macOS 26.4・iPadOS 26.4以降 <br> CCID対応のICカードリーダーが必要です</span></p>
         </div>
         <figure class="device-figure">
           <div class="ipad">
-            <img class="device-screen" src="assets/ipad-balance.png" alt="横向きのiPadでカード一覧とSuicaの残高・履歴を並べて表示した画面" loading="lazy">
+            <img class="device-screen" src="assets/ipad-balance.png" alt="横向きのiPadでカード一覧とSuicaの残高・履歴を並べて表示した画面" data-i18n-alt="ipad-alt" loading="lazy">
             <img class="device-frame" src="assets/ipad-frame.png" alt="" width="1500" height="1150" loading="lazy">
           </div>
         </figure>
@@ -69,13 +67,13 @@
     <section id="watch" class="feature-hero" aria-labelledby="watch-title">
       <div class="wrap hero-inner">
         <div>
-          <h2 id="watch-title"><span style="font-size:95%; padding-right:0.15em">Apple Watch</span>連携<br>残高をひと目で</h2>
-          <p class="intro">読み取った残高はiCloudで同期され、Apple Watchのアプリでも手元で確認できます。</p>
-          <p class="requirement">iPhone、iPad、またはMacでスキャンしたカードのみ表示されます。</p>
+          <h2 id="watch-title"><span data-i18n="watch-title"><span style="font-size:95%; padding-right:0.15em">Apple Watch</span>連携<br>残高をひと目で</span></h2>
+          <p class="intro"><span data-i18n="watch-description">読み取った残高はiCloudで同期され、Apple Watchのアプリでも手元で確認できます。</span></p>
+          <p class="requirement"><span data-i18n="watch-requirement">iPhone、iPad、またはMacでスキャンしたカードのみ表示されます。</span></p>
         </div>
         <figure class="device-figure">
           <div class="watch">
-            <img class="device-screen" src="assets/watch-balance.png" alt="Apple Watchで交通系ICカードの残高1099円と読み取り日時を表示した画面" loading="lazy">
+            <img class="device-screen" src="assets/watch-balance.png" alt="Apple Watchで交通系ICカードの残高1099円と読み取り日時を表示した画面" data-i18n-alt="watch-alt" loading="lazy">
             <img class="device-frame" src="assets/watch-frame.png" alt="" width="560" height="880" loading="lazy">
           </div>
         </figure>
@@ -84,86 +82,86 @@
     <section id="widget" class="feature-hero" aria-labelledby="widget-title">
       <div class="wrap hero-inner">
         <div>
-          <h2 id="widget-title">ホーム画面から、<br>すぐに残高を確認</h2>
-          <p class="intro">ホーム画面にウィジェットを追加すると、アプリを開かずに、最後に読み取ったカードの残高を確認できます。</p>
+          <h2 id="widget-title"><span data-i18n="widget-title">ホーム画面から、<br>すぐに残高を確認</span></h2>
+          <p class="intro"><span data-i18n="widget-description">ホーム画面にウィジェットを追加すると、アプリを開かずに、最後に読み取ったカードの残高を確認できます。</span></p>
         </div>
         <figure class="device-figure">
           <div class="widget-preview">
-            <img src="assets/widget-balance.png" alt="交通系ICカード、T-Union、EZ-Link、One Card All Passの残高を一覧表示したウィジェット" width="1320" height="767" loading="lazy">
+            <img src="assets/widget-balance.png" alt="交通系ICカード、T-Union、EZ-Link、One Card All Passの残高を一覧表示したウィジェット" data-i18n-alt="widget-alt" width="1320" height="767" loading="lazy">
           </div>
         </figure>
       </div>
     </section>
     <section id="open-source" class="feature-hero" aria-labelledby="open-source-title">
       <div class="wrap section">
-        <h2 id="open-source-title">オープンソースで開発中</h2>
-        <p class="intro">世界IC残高確認のソースコードは、AGPL-3.0でGitHubに公開しています。不具合の報告や改善提案で開発に参加できます。</p>
+        <h2 id="open-source-title"><span data-i18n="open-source">オープンソースで開発中</span></h2>
+        <p class="intro"><span data-i18n="open-source-description">世界IC残高確認のソースコードは、AGPL-3.0でGitHubに公開しています。不具合の報告や改善提案で開発に参加できます。</span></p>
         <div class="actions">
-          <a class="dads-button" data-type="solid-fill" data-size="lg" href="https://github.com/rs6-41/TransitICScanner" target="_blank">GitHubで見る</a>
+          <a class="dads-button" data-type="solid-fill" data-size="lg" href="https://github.com/rs6-41/TransitICScanner" target="_blank"><span data-i18n="view-github">GitHubで見る</span></a>
         </div>
       </div>
     </section>
     <section id="cards" aria-labelledby="cards-title">
       <div class="wrap section">
-        <h2 id="cards-title">対応カード</h2>
-        <p>カードの種類によって、読み取れる情報は異なります。</p>
+        <h2 id="cards-title"><span data-i18n="cards">対応カード</span></h2>
+        <p><span data-i18n="cards-description">カードの種類によって、読み取れる情報は異なります。</span></p>
         <p id="supported-card-status" role="status"></p>
-        <noscript><p>対応カードの一覧を表示するにはJavaScriptを有効にしてください。</p></noscript>
+        <noscript><p><span data-i18n="cards-noscript">対応カードの一覧を表示するにはJavaScriptを有効にしてください。</span></p></noscript>
         <table id="supported-cards" hidden>
-          <caption>地域別の主な対応カード</caption>
-          <thead><tr><th scope="col">地域</th><th scope="col">カード</th></tr></thead>
+          <caption><span data-i18n="cards-caption">地域別の主な対応カード</span></caption>
+          <thead><tr><th scope="col"><span data-i18n="region">地域</span></th><th scope="col"><span data-i18n="card">カード</span></th></tr></thead>
           <tbody></tbody>
         </table>
-        <p><a href="https://github.com/rs6-41/TransitICScanner#対応状況" target="_blank">GitHubで対応状況の詳細を見る</a></p>
+        <p><a href="https://github.com/rs6-41/TransitICScanner#対応状況" target="_blank"><span data-i18n="cards-details">GitHubで対応状況の詳細を見る</span></a></p>
       </div>
     </section>
     <section id="guide" aria-labelledby="guide-title">
       <div class="wrap section">
-        <h2 id="guide-title">使い方</h2>
-        <h3 class="guide-platform">iPhoneでの使い方</h3>
+        <h2 id="guide-title"><span data-i18n="guide">使い方</span></h2>
+        <h3 class="guide-platform"><span data-i18n="guide-iphone">iPhoneでの使い方</span></h3>
         <ol class="steps">
-          <li><div><h4>スキャンを始める</h4><p>アプリを開き、スキャン画面から読み取りを開始します。</p></div></li>
-          <li><div><h4>カードをかざす</h4><p>カードを1枚取り出し、iPhoneの上端付近に当てたまま待ちます。</p></div></li>
-          <li><div><h4>残高を確認する</h4><p>読み取り結果に残高が表示されます。カードによっては利用履歴も確認できます。</p></div></li>
+          <li><div><h4><span data-i18n="start-scan">スキャンを始める</span></h4><p><span data-i18n="start-scan-description">アプリを開き、スキャン画面から読み取りを開始します。</span></p></div></li>
+          <li><div><h4><span data-i18n="hold-card">カードをかざす</span></h4><p><span data-i18n="hold-card-description">カードを1枚取り出し、iPhoneの上端付近に当てたまま待ちます。</span></p></div></li>
+          <li><div><h4><span data-i18n="check-balance">残高を確認する</span></h4><p><span data-i18n="iphone-balance-description">読み取り結果に残高が表示されます。カードによっては利用履歴も確認できます。</span></p></div></li>
         </ol>
-        <h3 class="guide-platform">Mac・iPadでの使い方</h3>
+        <h3 class="guide-platform"><span data-i18n="guide-desktop">Mac・iPadでの使い方</span></h3>
         <ol class="steps">
-          <li><div><h4>リーダーを接続する</h4><p>対応するCCID方式の外部ICカードリーダーを、MacまたはiPadのUSBポートに接続します。</p></div></li>
-          <li><div><h4>カードを読み取る</h4><p>アプリのスキャン画面を開き、カードを1枚リーダーに置きます。リーダーの選択画面が表示された場合は、接続した機器を選びます。</p></div></li>
-          <li><div><h4>残高を確認する</h4><p>読み取り結果で残高を確認します。カードによっては利用履歴も表示されます。</p></div></li>
+          <li><div><h4><span data-i18n="connect-reader">リーダーを接続する</span></h4><p><span data-i18n="connect-reader-description">対応するCCID方式の外部ICカードリーダーを、MacまたはiPadのUSBポートに接続します。</span></p></div></li>
+          <li><div><h4><span data-i18n="scan-card">カードを読み取る</span></h4><p><span data-i18n="scan-card-description">アプリのスキャン画面を開き、カードを1枚リーダーに置きます。リーダーの選択画面が表示された場合は、接続した機器を選びます。</span></p></div></li>
+          <li><div><h4><span data-i18n="check-balance">残高を確認する</span></h4><p><span data-i18n="desktop-balance-description">読み取り結果で残高を確認します。カードによっては利用履歴も表示されます。</span></p></div></li>
         </ol>
       </div>
     </section>
     <section id="faq" aria-labelledby="faq-title">
       <div class="wrap section">
-        <h2 id="faq-title">よくある質問</h2>
+        <h2 id="faq-title"><span data-i18n="faq">よくある質問</span></h2>
         <details class="dads-accordion">
-          <summary class="dads-accordion__summary"><span class="dads-accordion__icon chevron" aria-hidden="true"></span><strong>対応するカードリーダーは？</strong></summary>
-          <div class="dads-accordion__content"><p>CCID対応のICカードリーダーに対応しています。詳細は<a href="https://support.apple.com/ja-jp/guide/deployment/dep8b8c8927a/web" target="_blank">AppleのWebサイト</a>をご確認ください</p></div>
+          <summary class="dads-accordion__summary"><span class="dads-accordion__icon chevron" aria-hidden="true"></span><strong><span data-i18n="reader-question">対応するカードリーダーは？</span></strong></summary>
+          <div class="dads-accordion__content"><p><span data-i18n="reader-answer">CCID対応のICカードリーダーに対応しています。詳細は</span><a href="https://support.apple.com/ja-jp/guide/deployment/dep8b8c8927a/web" target="_blank"><span data-i18n="apple-site">AppleのWebサイト</span></a><span data-i18n="reader-answer-end">をご確認ください</span></p></div>
         </details>
         <details class="dads-accordion">
-          <summary class="dads-accordion__summary"><span class="dads-accordion__icon chevron" aria-hidden="true"></span><strong>カードを読み取れないときは？</strong></summary>
-          <div class="dads-accordion__content"><p>対応カードを確認し、ケースや財布からカードを1枚取り出してお試しください。MIFARE ClassicのカードはiPhone内蔵のNFCリーダーでは読み取れません。</p><p>一部の旧世代カードは対応していない場合がございます。</p></div>
+          <summary class="dads-accordion__summary"><span class="dads-accordion__icon chevron" aria-hidden="true"></span><strong><span data-i18n="scan-question">カードを読み取れないときは？</span></strong></summary>
+          <div class="dads-accordion__content"><p><span data-i18n="scan-answer">対応カードを確認し、ケースや財布からカードを1枚取り出してお試しください。MIFARE ClassicのカードはiPhone内蔵のNFCリーダーでは読み取れません。</span></p><p><span data-i18n="old-cards">一部の旧世代カードは対応していない場合がございます。</span></p></div>
         </details>
         <details class="dads-accordion">
-          <summary class="dads-accordion__summary"><span class="dads-accordion__icon chevron" aria-hidden="true"></span><strong>どこからフィードバックできますか？</strong></summary>
-          <div class="dads-accordion__content"><p><a href="https://github.com/rs6-41/TransitICScanner/issues" target="_blank">GitHubのIssues</a>から報告できます。</p></div>
+          <summary class="dads-accordion__summary"><span class="dads-accordion__icon chevron" aria-hidden="true"></span><strong><span data-i18n="feedback-question">どこからフィードバックできますか？</span></strong></summary>
+          <div class="dads-accordion__content"><p><a href="https://github.com/rs6-41/TransitICScanner/issues" target="_blank"><span data-i18n="issues">GitHubのIssues</span></a><span data-i18n="feedback-answer">から報告できます。</span></p></div>
         </details>
       </div>
     </section>
   </main>
   <footer class="footer">
     <div class="wrap footer-inner">
-      <strong>世界IC残高確認</strong>
+      <strong><span data-i18n="brand">世界IC残高確認</span></strong>
       <a href="https://github.com/rs6-41/TransitICScanner" target="_blank">GitHub</a>
-      <a href="#top">ページの先頭へ ↑</a>
+      <a href="#top"><span data-i18n="back-to-top">ページの先頭へ ↑</span></a>
     </div>
-    <section class="footer-notes" aria-labelledby="footer-notes-title">
+    <div class="footer-notes">
       <div class="wrap">
-      	<p>デザイン：<a href="https://github.com/digital-go-jp/design-system-example-components-html" target="_blank">デジタル庁デザインシステム</a></p>
-      	<p>記載されている会社名・製品名・サービス名などは、各社の商標または登録商標です。</p>
+        <p><span data-i18n="design-credit">デザイン：</span><a href="https://github.com/digital-go-jp/design-system-example-components-html" target="_blank"><span data-i18n="design-system">デジタル庁デザインシステム</span></a></p>
+        <p><span data-i18n="trademarks">記載されている会社名・製品名・サービス名などは、各社の商標または登録商標です。</span></p>
       </div>
-    </section>
+    </div>
   </footer>
 </body>
 </html>
