@@ -63,8 +63,6 @@ private struct BannerViewContainer: UIViewRepresentable {
     func makeUIView(context: Context) -> BannerView {
         let banner = BannerView(adSize: adSize)
 
-        @EnvironmentObject var debug: DebugModel
-
         banner.adUnitID = activeBannerUnitID
         banner.delegate = context.coordinator
         banner.load(Request())
@@ -100,7 +98,9 @@ private struct BannerViewContainer: UIViewRepresentable {
             _ bannerView: BannerView,
             didFailToReceiveAdWithError error: Error
         ) {
-            Log.debug("FAILED TO RECEIVE AD: \(error.localizedDescription)")
+            let loadError = error as NSError
+            Log.error("Banner ad load failed (\(loadError.domain), \(loadError.code))")
+            Log.debug(loadError.localizedDescription)
 
             DispatchQueue.main.async {
                 self.parent.loadingError = true

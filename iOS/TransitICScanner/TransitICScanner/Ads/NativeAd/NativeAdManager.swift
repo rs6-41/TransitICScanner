@@ -19,7 +19,7 @@ final class NativeAdManager: NSObject, ObservableObject {
             return
         }
 
-        guard ad == nil, !loadCompleted else {
+        guard adLoader == nil, !loadCompleted else {
             return
         }
 
@@ -75,9 +75,9 @@ extension NativeAdManager: NativeAdLoaderDelegate {
         _ adLoader: AdLoader,
         didFailToReceiveAdWithError error: Error
     ) {
-        Log.debug(
-            "Native Ad Load Failed: \(error.localizedDescription)"
-        )
+        let loadError = error as NSError
+        Log.error("Native ad load failed (\(loadError.domain), \(loadError.code))")
+        Log.debug(loadError.localizedDescription)
 
         DispatchQueue.main.async { [weak self] in
             self?.loadCompleted = true
