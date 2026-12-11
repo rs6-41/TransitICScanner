@@ -1,10 +1,9 @@
 import SwiftUI
 
-//TODO: カスタム広告を検証後に有効化（コメントアウトしている）
-
 #if !targetEnvironment(macCatalyst)
 struct ListAdView: View {
     @StateObject private var nativeAdManager = NativeAdManager()
+    @ObservedObject private var consent = AdConsentManager.shared
 
     @Binding var deleteAds: Bool
     @State var isDisplayMyAppAdd = true
@@ -23,14 +22,14 @@ struct ListAdView: View {
         if !deleteAds {
             Section() {
                 VStack {
-                    /*
-                    if let nativeAd = nativeAdManager.ad {
-                        NativeAdRepresentable(nativeAd: nativeAd, size: $adSize)
+                    if !consent.canRequestAds {
+                        myAppsAd
                             .id(colorSchemeID)
-                            .allowsHitTesting(false)
-                    } else
-                     */
-                    if nativeAdManager.loadCompleted {
+                    } else if let nativeAd = nativeAdManager.ad {
+                        NativeAdRepresentable(nativeAd: nativeAd, size: $adSize)
+                            .frame(height: adSize.height)
+                            .id(colorSchemeID)
+                    } else if nativeAdManager.loadCompleted {
                         ZStack {
                             if isDisplayMyAppAdd {
                                 myAppsAd
@@ -52,9 +51,9 @@ struct ListAdView: View {
                     colorSchemeID += 1
                 }
                 .frame(minHeight: adSize.height)
-                .onAppear() {
-                    Task {
-                        //nativeAdManager.loadAd()
+                .task(id: consent.canRequestAds) {
+                    if consent.canRequestAds {
+                        nativeAdManager.loadAd()
                     }
                 }
             } header: {
@@ -65,9 +64,15 @@ struct ListAdView: View {
                         Button(action: {
                             ads.isDeleteAdsSheet = true
                         }) {
-                            Text(LocalizedStringKey("ads.delete"))
-                                .fontWeight(.regular)
+                            HStack(spacing:2) {
+                                Image(systemName:"xmark")
+                                Text(LocalizedStringKey("ads.delete"))
+                                    .fontWeight(.semibold)
+                            }
+                            .font(.system(size:15))
                         }
+                        .buttonStyle(.borderedProminent)
+                        .tint(.red)
                     }
                 }
             }
