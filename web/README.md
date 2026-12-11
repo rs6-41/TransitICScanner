@@ -14,7 +14,7 @@ iPhone・iPad・Apple Watchの画面画像は、`../iOS/AppStoreScreenshots/<言
 
 ## 対応カードの更新
 
-`cards.json` の各項目に地域名（`region`）とカード名の配列（`cards`）を記載します。配列の順に表示されます。ページを開くとJavaScriptが `cards.json` を読み込みます。公開後は `cards.json` の差し替えで表を更新できます。
+`cards.json` の各項目に地域名（`region`）とカード名の配列（`cards`）を記載します。配列の順に表示されます。ページを開くとGitHubの `main` ブランチにある `web/cards.json` を優先して読み込みます。まだ `main` にファイルがない場合や取得に失敗した場合は、サイトに同梱した `web/cards.json` を表示します。`main` 側のファイルを更新すれば、サイトのイメージを再ビルドせずにカード一覧を更新できます。
 
 ## 表示言語の更新
 

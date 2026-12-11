@@ -1,5 +1,6 @@
 const supportedCardsTable = document.querySelector("#supported-cards");
 const supportedCardsStatus = document.querySelector("#supported-card-status");
+const mainCardsURL = "https://raw.githubusercontent.com/rs6-41/TransitICScanner/main/web/cards.json";
 let supportedCardGroups;
 let supportedCardsFailed = false;
 
@@ -35,14 +36,27 @@ function renderSupportedCards() {
 async function loadSupportedCards() {
   renderSupportedCards();
 
-  try {
-    const response = await fetch("./cards.json");
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    supportedCardGroups = await response.json();
-  } catch {
-    supportedCardsFailed = true;
+  for (const url of [mainCardsURL, "./cards.json"]) {
+    try {
+      const options = url === mainCardsURL ? { signal: AbortSignal.timeout(3000) } : {};
+      const response = await fetch(url, options);
+      if (!response.ok) continue;
+
+      const groups = await response.json();
+      if (!Array.isArray(groups) || !groups.every((group) =>
+        typeof group?.region === "string" &&
+        Array.isArray(group.cards) &&
+        group.cards.every((card) => typeof card === "string")
+      )) continue;
+
+      supportedCardGroups = groups;
+      break;
+    } catch {
+      continue;
+    }
   }
 
+  supportedCardsFailed = !supportedCardGroups;
   renderSupportedCards();
 }
 

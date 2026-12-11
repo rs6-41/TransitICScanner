@@ -11,4 +11,4 @@ COPY assets/ /var/www/html/assets/
 COPY vendor/ /var/www/html/vendor/
 
 EXPOSE 80
-CMD ["/bin/sh", "-c", ". /etc/apache2/envvars && exec /usr/sbin/apache2 -D FOREGROUND"]
+CMD ["/bin/sh", "-c", ". /etc/apache2/envvars && install -d -m 0755 \"$APACHE_RUN_DIR\" && install -d -m 0755 -o \"$APACHE_RUN_USER\" -g \"$APACHE_RUN_GROUP\" \"$APACHE_LOCK_DIR\" && exec /usr/sbin/apache2 -D FOREGROUND"]
