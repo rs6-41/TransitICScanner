@@ -2,6 +2,12 @@
 
 [デジタル庁デザインシステム](https://github.com/digital-go-jp/design-system-example-components-html)をベースに構築されています。
 
+## Dockerで起動
+
+リポジトリのルートで `./web/run-docker.sh` を実行します。`web/` のDockerfileでイメージをビルドし、Apacheを `127.0.0.1:8080` で起動します。更新時は同じスクリプトを再実行してください。ビルドが成功してから既存のサイト用コンテナを置き換えます。
+
+ポートを変える場合は `WEB_PORT=8081 ./web/run-docker.sh` を実行します。サーバーの全インターフェースで待ち受ける場合は `WEB_BIND_ADDRESS=0.0.0.0` を指定できます。
+
 ## 端末の画面画像
 
 iPhone・iPad・Apple Watchの画面画像は、`../iOS/AppStoreScreenshots/<言語>/raw/` の `iphone_result.png`、`ipad_result.png`、`watch_result.png` を元に、`assets/screenshots/<言語>/` に `iphone.png`、`ipad.png`、`watch.png` として配置します。Web用のiPhone画像は長辺1100px、iPad画像は長辺1240pxに縮小し、Apple Watchは原寸を使用しています。言語別の画像を読み込めない場合は日本語画像を表示します。ウィジェット画像と端末の枠画像は全言語で共通です。画面の内容を更新する場合は、`localization.csv` の代替テキストも確認してください。
