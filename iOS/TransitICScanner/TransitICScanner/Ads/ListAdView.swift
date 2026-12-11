@@ -9,83 +9,94 @@ struct ListAdView: View {
     @State var isDisplayMyAppAdd = true
     @EnvironmentObject var ads: AdsModel
 
-    @Environment(\.dismiss) private var dismiss
-
     @Environment(\.colorScheme) private var colorScheme
     @State var colorSchemeID = 0
 
     @State var myAppsAd = myAppsAds.randomElement()
 
-    @State private var adSize: CGSize = CGSize(width: 0, height: 60)
+    private var canLoadAds: Bool {
+        consent.canRequestAds && !deleteAds
+    }
 
     var body: some View {
-        if !deleteAds {
-            Section() {
-                VStack {
-                    if !consent.canRequestAds {
-                        myAppsAd
-                            .id(colorSchemeID)
-                    } else if let nativeAd = nativeAdManager.ad {
-                        NativeAdRepresentable(nativeAd: nativeAd, size: $adSize)
-                            .frame(height: adSize.height)
-                            .id(colorSchemeID)
-                    } else if nativeAdManager.loadCompleted {
-                        ZStack {
-                            if isDisplayMyAppAdd {
-                                myAppsAd
+        Group {
+            if !deleteAds {
+                Section() {
+                    VStack {
+                        if !consent.canRequestAds {
+                            myAppsAd
+                                .id(colorSchemeID)
+                        } else if let nativeAd = nativeAdManager.ad {
+                            NativeAdRepresentable(nativeAd: nativeAd)
+                                .background {
+                                    RoundedRectangle(cornerRadius: 12)
+                                        .fill(.quaternary.opacity(0.35))
+                                }
+                                .overlay {
+                                    RoundedRectangle(cornerRadius: 12)
+                                        .strokeBorder(.quaternary)
+                                        .allowsHitTesting(false)
+                                }
+                        } else if nativeAdManager.loadCompleted {
+                            ZStack {
+                                if isDisplayMyAppAdd {
+                                    myAppsAd
+                                        .id(colorSchemeID)
+                                }
+                                BannerAdsView(loadingError: $isDisplayMyAppAdd)
                                     .id(colorSchemeID)
                             }
-                            BannerAdsView(loadingError: $isDisplayMyAppAdd)
-                                .id(colorSchemeID)
+                        } else {
+                            PlaceholderAdsView(
+                                icon: UIImage(named: "twICash"), headline: String("Placeholder"),
+                                bodyText: String("PlaceholderPlaceholder"), callToAction: String("Placeholder")
+                            )
+                            .redacted(reason: .placeholder)
+                            .id(colorSchemeID)
                         }
-                    } else {
-                        PlaceholderAdsView(
-                            icon: UIImage(named: "twICash"), headline: String("Placeholder"),
-                            bodyText: String("PlaceholderPlaceholder"), callToAction: String("Placeholder")
-                        )
-                        .redacted(reason: .placeholder)
-                        .id(colorSchemeID)
                     }
-                }
-                .onChange(of: colorScheme) {
-                    colorSchemeID += 1
-                }
-                .frame(minHeight: adSize.height)
-                .task(id: consent.canRequestAds) {
-                    if consent.canRequestAds {
-                        nativeAdManager.loadAd()
+                    .onChange(of: colorScheme) {
+                        colorSchemeID += 1
                     }
-                }
-            } header: {
-                HStack {
-                    Text(LocalizedStringKey("ads"))
-                    Spacer()
-                    if adDeleteDisplay {
-                        Button(action: {
-                            ads.isDeleteAdsSheet = true
-                        }) {
-                            HStack(spacing:2) {
-                                Image(systemName:"xmark")
+                } header: {
+                    HStack {
+                        if !canLoadAds || nativeAdManager.ad == nil {
+                            Text(LocalizedStringKey("ads"))
+                        }
+                        Spacer()
+                        if adDeleteDisplay {
+                            Button(action: {
+                                ads.isDeleteAdsSheet = true
+                            }) {
                                 Text(LocalizedStringKey("ads.delete"))
-                                    .fontWeight(.semibold)
+                                    .fontWeight(.regular)
                             }
-                            .font(.system(size:15))
                         }
-                        .buttonStyle(.borderedProminent)
-                        .tint(.red)
                     }
                 }
             }
         }
-    }
-    func placeholderImage() -> UIImage? {
-        let size = CGSize(width: 100, height: 100)
-        let renderer = UIGraphicsImageRenderer(size: size)
-        return renderer.image { context in
-            UIColor.gray.setFill()
-            context.fill(CGRect(origin: .zero, size: size))
+        .task(id: canLoadAds) {
+            guard canLoadAds else {
+                nativeAdManager.reset()
+                return
+            }
+            nativeAdManager.loadAd()
+        }
+        .task(id: canLoadAds ? nativeAdManager.nextRequest : nil) {
+            guard canLoadAds, let nextRequest = nativeAdManager.nextRequest else {
+                return
+            }
+            do {
+                try await ContinuousClock().sleep(until: nextRequest)
+                try Task.checkCancellation()
+                nativeAdManager.loadAd()
+            } catch {
+                return
+            }
         }
     }
+
 }
 
 #endif

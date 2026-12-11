@@ -82,6 +82,10 @@ Codexが作業した場合は、Issue本文とコミットの内容に `Codex` �
 # 命名規則を検証（保存・外部契約に必要な例外は共通規定を参照）
 python3 skills/transit-card-workflow/scripts/check_naming.py
 
+# iCloud Drive・Finderが作る複製（「ci 2.yml」のように元ファイルと同じフォルダにある「名前 数字」）がないことを検証
+python3 skills/transit-card-workflow/scripts/check_duplicate_files.py
+python3 skills/transit-card-workflow/scripts/test_check_duplicate_files.py
+
 # 追跡中のSwiftファイルの書式を検証
 git ls-files -z '*.swift' | xargs -0 xcrun swift-format lint --strict --configuration iOS/TransitICScanner/.swift-format
 

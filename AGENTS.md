@@ -31,10 +31,14 @@
 
 1. 開始時に `git status` と適用対象のAGENTS.mdを確認する。既存のユーザー変更は上書きしない。
 2. 改名時は宣言だけでなく、呼び出し元・共有ターゲット・テストのソース抽出・Xcodeのファイル参照・開発文書も検索する。文字列キーを一括置換しない。
-3. コミット前に `python3 skills/transit-card-workflow/scripts/check_naming.py`、Swiftのformat/lint、`git diff --check` を実行する。動作を変更する場合は該当する回帰テストを実行する。実行コマンドは `doc/dev/README.md` に記載する。
+3. コミット前に `python3 skills/transit-card-workflow/scripts/check_naming.py`、`python3 skills/transit-card-workflow/scripts/check_duplicate_files.py`、Swiftのformat/lint、`git diff --check` を実行する。iCloud Drive・Finderが作る `ci 2.yml` のような複製をコミットしない。動作を変更する場合は該当する回帰テストを実行する。実行コマンドは `doc/dev/README.md` に記載する。
 4. 検証は実行した範囲と結果を正確に報告する。未実施のビルド・シミュレータ・実カード確認を成功扱いにしない。
 5. 原則として `codex/` の作業用ブランチで変更し、依頼元ブランチへ直接pushしない。ユーザーが指定したブランチ・差し戻し手順を優先する。
 6. コミットは `git cz` で「絵文字 + #Issue番号 + 内容」に揃える。先頭の絵文字には `.cz-adapter.js` の選択肢にあるものだけを使い、定義外の絵文字は使わない。Codexによる作業はIssueとコミット内容に `Codex` を明記する。push先を確認し、force pushはしない。
+7. mainはルールセット「Protect main」で保護され、バイパスできる利用者はいない。マージには承認1件以上と、PRに含まれる**全コミットの署名検証（GitHubで `Verified`）**が必要で、mainへの直接push・force push・削除はできない。未署名コミットが1件でもあると、マージコミット・Squashのどちらでもマージを拒否される。
+   - コミットはSSH/GPG署名を設定した環境（`git config commit.gpgsign true` 等）で作成するか、GitHubが署名するコミット（Web編集、GraphQLの `createCommitOnBranch`）で作成する。署名できない環境ではローカルで `git commit` してpushしない。
+   - push前とPR作成後に `gh api repos/rs6-41/TransitICScanner/pulls/<番号>/commits --jq '.[].commit.verification.verified'` で全件 `true` を確認する。
+   - 未署名コミットを含むPRは、force pushで書き換えず、mainを親に同じツリーを署名付きコミットで作り直した後継PRに置き換える（例：#179 → #180）。元PRには後継PRへのリンクを残してクローズする。
 
 ## LLMによるIssue・PR操作
 
