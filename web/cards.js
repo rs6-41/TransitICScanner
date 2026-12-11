@@ -12,7 +12,8 @@ function renderSupportedCards() {
   }
 
   const rows = document.createDocumentFragment();
-  const separator = document.documentElement.lang === "ja" ? "、" : ", ";
+  const language = document.documentElement.lang.split("-")[0];
+  const separator = language === "ja" || language === "zh" ? "、" : ", ";
 
   for (const { region, cards } of supportedCardGroups) {
     const row = document.createElement("tr");

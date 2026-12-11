@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="世界IC残高確認（AsiaTrainCard）は、日本や海外の交通系ICカードの残高・利用履歴を確認できるアプリです。" data-i18n-content="description">
+  <meta name="description" content="世界IC残高確認は、日本や海外の交通系ICカードの残高・利用履歴を確認できるアプリです。" data-i18n-content="description">
   <title data-i18n="brand">世界IC残高確認</title>
   <link rel="icon" href="assets/icon.png" type="image/png">
   <link rel="stylesheet" href="vendor/dads/global.css">
   <link rel="stylesheet" href="vendor/dads/button.css">
   <link rel="stylesheet" href="vendor/dads/accordion.css">
+  <link rel="stylesheet" href="vendor/dads/menu-list.css">
   <link rel="stylesheet" href="site.css">
   <script src="localization.js" defer></script>
   <script src="cards.js" defer></script>
@@ -18,10 +19,57 @@
     <div class="wrap header-inner">
       <a class="brand" href="#top"><img src="assets/icon.png" width="36" height="36" alt=""><span data-i18n="brand">世界IC残高確認</span></a>
       <nav aria-label="言語" data-i18n-aria-label="navigation">
-        <select id="site-language" class="language-picker" aria-label="表示言語" data-i18n-aria-label="language" disabled>
-          <option value="ja" lang="ja">日本語</option>
-          <option value="en" lang="en">English</option>
-        </select>
+        <div class="language-picker">
+          <button id="site-language" class="language-picker-trigger" type="button" aria-expanded="false" aria-controls="site-language-list" disabled>
+            <span class="visually-hidden" data-i18n="language">表示言語</span>
+            <span id="site-language-label" lang="ja">日本語</span>
+            <span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div id="site-language-list" class="dads-menu-list language-picker-menu" hidden>
+            <ul class="dads-menu-list__list">
+              <li>
+                <button class="dads-menu-list__item" type="button" data-type="standard" data-size="regular" data-language="ja" lang="ja" data-current aria-current="true">
+                  <span class="dads-menu-list__label">日本語</span>
+                </button>
+              </li>
+              <li>
+                <button class="dads-menu-list__item" type="button" data-type="standard" data-size="regular" data-language="en" lang="en">
+                  <span class="dads-menu-list__label">English</span>
+                </button>
+              </li>
+              <li>
+                <button class="dads-menu-list__item" type="button" data-type="standard" data-size="regular" data-language="zh-Hans" lang="zh-Hans">
+                  <span class="dads-menu-list__label">简体中文</span>
+                </button>
+              </li>
+              <li>
+                <button class="dads-menu-list__item" type="button" data-type="standard" data-size="regular" data-language="zh-Hant" lang="zh-Hant">
+                  <span class="dads-menu-list__label">繁體中文</span>
+                </button>
+              </li>
+              <li>
+                <button class="dads-menu-list__item" type="button" data-type="standard" data-size="regular" data-language="es" lang="es">
+                  <span class="dads-menu-list__label">Español</span>
+                </button>
+              </li>
+              <li>
+                <button class="dads-menu-list__item" type="button" data-type="standard" data-size="regular" data-language="fr" lang="fr">
+                  <span class="dads-menu-list__label">Français</span>
+                </button>
+              </li>
+              <li>
+                <button class="dads-menu-list__item" type="button" data-type="standard" data-size="regular" data-language="id" lang="id">
+                  <span class="dads-menu-list__label">Bahasa Indonesia</span>
+                </button>
+              </li>
+              <li>
+                <button class="dads-menu-list__item" type="button" data-type="standard" data-size="regular" data-language="ko" lang="ko">
+                  <span class="dads-menu-list__label">한국어</span>
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
       </nav>
     </div>
   </header>
@@ -34,8 +82,7 @@
           <p class="intro"><span data-i18n="hero-description">旅行でも、出張先でも、普段使いも。<br class="desktop-break">これひとつで、世界中の交通カード残高を確認できます。</span></p>
           <div class="actions">
             <a class="app-store-badge" href="https://apps.apple.com/jp/app/id6812794719" target="_blank">
-              <img src="assets/app-store-badge-ja.svg" alt="App Storeからダウンロード" data-i18n-alt="store-alt" width="109" height="40">
-              <span class="app-store-label" data-i18n="store-alt">App Storeからダウンロード</span>
+              <img id="app-store-badge" src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp?releaseDate=1796601600" alt="App Storeからダウンロード" data-i18n-alt="store-alt" width="109" height="40">
             </a>
             <a class="dads-button" data-type="outline" data-size="lg" href="#cards"><span data-i18n="see-cards">対応カードを見る</span></a>
           </div>
@@ -43,7 +90,7 @@
         </div>
         <figure class="device-figure">
           <div class="iphone">
-            <img class="device-screen" src="assets/balance.png" alt="Suicaの残高1099円と直近の利用履歴を表示した画面" data-i18n-alt="iphone-alt">
+            <img class="device-screen" src="assets/screenshots/ja/iphone.png" alt="iPhoneでカードの残高と利用履歴を表示した画面" data-screenshot="iphone" data-i18n-alt="iphone-alt">
             <img class="device-frame" src="assets/iphone-frame.png" alt="" width="1003" height="2048">
           </div>
         </figure>
@@ -58,7 +105,7 @@
         </div>
         <figure class="device-figure">
           <div class="ipad">
-            <img class="device-screen" src="assets/ipad-balance.png" alt="横向きのiPadでカード一覧とSuicaの残高・履歴を並べて表示した画面" data-i18n-alt="ipad-alt" loading="lazy">
+            <img class="device-screen" src="assets/screenshots/ja/ipad.png" alt="iPadでカードの残高と利用履歴を表示した画面" data-screenshot="ipad" data-i18n-alt="ipad-alt" loading="lazy">
             <img class="device-frame" src="assets/ipad-frame.png" alt="" width="1500" height="1150" loading="lazy">
           </div>
         </figure>
@@ -73,7 +120,7 @@
         </div>
         <figure class="device-figure">
           <div class="watch">
-            <img class="device-screen" src="assets/watch-balance.png" alt="Apple Watchで交通系ICカードの残高1099円と読み取り日時を表示した画面" data-i18n-alt="watch-alt" loading="lazy">
+            <img class="device-screen" src="assets/screenshots/ja/watch.png" alt="Apple Watchで交通系ICカードの残高を表示した画面" data-screenshot="watch" data-i18n-alt="watch-alt" loading="lazy">
             <img class="device-frame" src="assets/watch-frame.png" alt="" width="560" height="880" loading="lazy">
           </div>
         </figure>
