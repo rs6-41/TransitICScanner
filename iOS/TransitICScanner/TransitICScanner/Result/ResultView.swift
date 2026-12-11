@@ -29,12 +29,12 @@ struct ResultView: View {
 
     private var resultContent: some View {
         List {
-            #if !targetEnvironment(macCatalyst)
-            ListAdView(deleteAds: $deleteAds)
-            #endif
             resultUserDataSection
             resultInfoSection
             resultHistorySection
+            #if !targetEnvironment(macCatalyst)
+            ListAdView(deleteAds: $deleteAds)
+            #endif
         }
         .onDisappear() {
             // 新しく読み取った結果だけを保存する（保存済みカードの表示では保存しない）
