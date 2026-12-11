@@ -52,6 +52,14 @@ struct SettingView: View {
                 NavigationLink(destination: AcknowledgmentView()) {
                     SquareIcon(text: "setting.acknowledgment", systemImage: "info.bubble.fill", color: Color.gray)
                 }
+                Link(destination: URL(string: "https://transitic.rs6apps.com")!) {
+                    HStack {
+                        SquareIcon(text: "setting.link.web", systemImage: "safari", color: Color.blue)
+                        Spacer()
+                        Image(systemName: "arrow.up.forward.app.fill")
+                            .foregroundStyle(Color(uiColor: .tertiaryLabel))
+                    }
+                }
                 Link(destination: URL(string: "https://github.com/rs6-41/TransitICScanner")!) {
                     HStack {
                         SquareIcon(text: "setting.link.github", image: "github", color: Color.primary)
