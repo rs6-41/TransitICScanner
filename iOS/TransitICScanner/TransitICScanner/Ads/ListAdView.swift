@@ -14,8 +14,6 @@ struct ListAdView: View {
 
     @State var myAppsAd = myAppsAds.randomElement()
 
-    @State private var adSize: CGSize = CGSize(width: 0, height: 60)
-
     private var canLoadAds: Bool {
         consent.canRequestAds && !deleteAds
     }
@@ -29,9 +27,16 @@ struct ListAdView: View {
                             myAppsAd
                                 .id(colorSchemeID)
                         } else if let nativeAd = nativeAdManager.ad {
-                            NativeAdRepresentable(nativeAd: nativeAd, size: $adSize)
-                                .frame(height: adSize.height)
-                                .id(colorSchemeID)
+                            NativeAdRepresentable(nativeAd: nativeAd)
+                                .background {
+                                    RoundedRectangle(cornerRadius: 12)
+                                        .fill(.quaternary.opacity(0.35))
+                                }
+                                .overlay {
+                                    RoundedRectangle(cornerRadius: 12)
+                                        .strokeBorder(.quaternary)
+                                        .allowsHitTesting(false)
+                                }
                         } else if nativeAdManager.loadCompleted {
                             ZStack {
                                 if isDisplayMyAppAdd {
@@ -55,7 +60,9 @@ struct ListAdView: View {
                     }
                 } header: {
                     HStack {
-                        Text(LocalizedStringKey("ads"))
+                        if !canLoadAds || nativeAdManager.ad == nil {
+                            Text(LocalizedStringKey("ads"))
+                        }
                         Spacer()
                         if adDeleteDisplay {
                             Button(action: {
@@ -72,7 +79,6 @@ struct ListAdView: View {
         .task(id: canLoadAds) {
             guard canLoadAds else {
                 nativeAdManager.reset()
-                adSize = CGSize(width: 0, height: 60)
                 return
             }
             nativeAdManager.loadAd()
