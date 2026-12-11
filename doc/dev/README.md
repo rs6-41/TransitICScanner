@@ -63,6 +63,15 @@ git config --local alias.cz '!npx --no-install cz'
 
 以降は `git cz` を実行し、変更内容の絵文字を選択してIssue番号と内容を入力します。たとえば Issue番号に `107`、内容に `README.mdに英訳を追加` を入力すると、`📃 #107 README.mdに英訳を追加` がコミットメッセージになります。
 
+コミットの先頭には `git cz` の選択肢にある絵文字を使います。
+
+| 絵文字 | 選択肢 | 用途 |
+| --- | --- | --- |
+| 🌐 | Localization / ローカライズ | 翻訳の追加・修正や言語切り替えへの対応 |
+| 👷 | CI Changes / CIの追加・変更 | CIワークフローや検査ジョブの追加・変更 |
+| 🔧 | Tooling & Configuration / 開発ツール・設定の変更 | 開発用スクリプトやツール設定の変更 |
+| 🔀 | Merge & Conflict Resolution / マージ・コンフリクト解消 | ブランチのマージや競合の解消 |
+
 Codexが作業した場合は、Issue本文とコミットの内容に `Codex` と明記し、作業の出所を記録します。
 
 ## 整理・検証
