@@ -3,88 +3,26 @@ import UIKit
 #if !targetEnvironment(macCatalyst)
 import GoogleMobileAds
 #endif
-import Observation
-
-@Observable
-class NativeAdLayoutSettings {
-    let icon: CGFloat = 48.0
-    var textWidth: CGFloat = 150
-    var viewSize: CGFloat = 0.0
-    var viewUsed: CGFloat = 0.0
-}
-
-struct NativeAdContentView: View {
-    let iconView: UIView?
-    let mediaView: UIView?
-    let headlineView: UIView?
-    let bodyView: UIView?
-    let advertiserView: UIView?
-    let callToActionView: UIView?
-
-    private let setting = NativeAdLayoutSettings()
-    var body: some View {
-        HStack(spacing: 8) {
-            if let mediaView {
-                ExistingUIView(view: mediaView)
-                    .frame(width: 120, height: 120)
-            } else if let iconView {
-                ExistingUIView(view: iconView)
-                    .frame(width: 48, height: 48)
-            }
-            VStack(alignment: .leading, spacing: 0) {
-                if let headlineView {
-                    ExistingUIView(view: headlineView)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                if let bodyView {
-                    ExistingUIView(view: bodyView)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                if let advertiserView {
-                    ExistingUIView(view: advertiserView)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-                if let callToActionView {
-                    ExistingUIView(view: callToActionView)
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                }
-            }
-        }
-    }
-}
-
-struct ExistingUIView: UIViewRepresentable {
-    let view: UIView
-
-    func makeUIView(context: Context) -> UIView {
-        view
-    }
-    func updateUIView(_ uiView: UIView, context: Context) {
-    }
-}
 
 struct NativeAdTextView: View {
     let text: String
     let font: Font
     let secondary: Bool
-    let lineLimit: Int
 
     init(
         text: String,
         font: Font = .body,
-        secondary: Bool = false,
-        lineLimit: Int = 1
+        secondary: Bool = false
     ) {
         self.text = text
         self.font = font
         self.secondary = secondary
-        self.lineLimit = lineLimit
     }
     var body: some View {
         Text(text)
             .font(font)
             .foregroundStyle(secondary ? .secondary : .primary)
-            .lineLimit(lineLimit)
+            .fixedSize(horizontal: false, vertical: true)
             .multilineTextAlignment(.leading)
             .allowsHitTesting(false)
     }
@@ -106,7 +44,7 @@ struct NativeAdIconView: View {
             if let image {
                 Image(uiImage: image)
                     .resizable()
-                    .scaledToFill()
+                    .scaledToFit()
             } else {
                 Color.clear
             }
@@ -142,14 +80,12 @@ private struct NativeAdTextHostingView: View {
     let text: String
     let font: Font
     let secondary: Bool
-    let lineLimit: Int
 
     var body: some View {
         NativeAdTextView(
             text: text,
             font: font,
-            secondary: secondary,
-            lineLimit: lineLimit
+            secondary: secondary
         )
     }
 }
@@ -187,6 +123,8 @@ final class NativeAdContainerView: NativeAdView {
     private var sideViewHeight: CGFloat = 0
     private var hasSideView = false
     private let stackSpacing: CGFloat = 8
+    private let headerHeight: CGFloat = 24
+    private let iconSize: CGFloat = 40
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupView()
@@ -205,13 +143,26 @@ final class NativeAdContainerView: NativeAdView {
         textStack.alignment = .fill
         textStack.distribution = .fill
         textStack.spacing = 4
+        let attributionBadge = UILabel()
+        attributionBadge.text = localizedString("ads")
+        attributionBadge.font = .preferredFont(forTextStyle: .caption2)
+        attributionBadge.textColor = .label
+        attributionBadge.backgroundColor = .secondarySystemFill
+        attributionBadge.textAlignment = .center
+        attributionBadge.layer.cornerRadius = 4
+        attributionBadge.clipsToBounds = true
+        attributionBadge.translatesAutoresizingMaskIntoConstraints = false
+        addSubview(attributionBadge)
         addSubview(contentStack)
         contentStack.translatesAutoresizingMaskIntoConstraints = false
         NSLayoutConstraint.activate([
             contentStack.leadingAnchor.constraint(equalTo: leadingAnchor),
             contentStack.trailingAnchor.constraint(equalTo: trailingAnchor),
-            contentStack.topAnchor.constraint(equalTo: topAnchor),
-            contentStack.bottomAnchor.constraint(equalTo: bottomAnchor),
+            attributionBadge.topAnchor.constraint(equalTo: topAnchor),
+            attributionBadge.leftAnchor.constraint(equalTo: leftAnchor),
+            attributionBadge.widthAnchor.constraint(greaterThanOrEqualToConstant: 32),
+            attributionBadge.heightAnchor.constraint(equalToConstant: 20),
+            contentStack.topAnchor.constraint(equalTo: topAnchor, constant: headerHeight),
         ])
     }
     override func layoutSubviews() {
@@ -245,7 +196,7 @@ final class NativeAdContainerView: NativeAdView {
             max(
                 sideViewHeight,
                 textHeight
-            )
+            ) + headerHeight
         )
         guard requiredHeight > 0 else {
             return
@@ -270,21 +221,23 @@ final class NativeAdContainerView: NativeAdView {
         }
         clearAdViews()
         configuredAd = nativeAd
-        let setting = NativeAdLayoutSettings()
         let headlineController = UIHostingController(
             rootView: NativeAdTextHostingView(
                 text: nativeAd.headline ?? "",
                 font: .system(size: 12),
-                secondary: false,
-                lineLimit: 1
+                secondary: false
             )
         )
         assetHostingControllers.append(headlineController)
+        headlineController.sizingOptions = .intrinsicContentSize
         let headlineView = headlineController.view!
         headlineView.backgroundColor = .clear
         headlineView.isUserInteractionEnabled = false
         headlineView.translatesAutoresizingMaskIntoConstraints = false
-        textStack.addArrangedSubview(headlineView)
+        let headlineStack = UIStackView(arrangedSubviews: [headlineView])
+        headlineStack.alignment = .top
+        headlineStack.spacing = 4
+        textStack.addArrangedSubview(headlineStack)
         self.headlineView = headlineView
         if let body = nativeAd.body,
             !body.isEmpty
@@ -293,11 +246,11 @@ final class NativeAdContainerView: NativeAdView {
                 rootView: NativeAdTextHostingView(
                     text: body,
                     font: .system(size: 11),
-                    secondary: true,
-                    lineLimit: 2
+                    secondary: true
                 )
             )
             assetHostingControllers.append(bodyController)
+            bodyController.sizingOptions = .intrinsicContentSize
             let bodyView = bodyController.view!
             bodyView.backgroundColor = .clear
             bodyView.isUserInteractionEnabled = false
@@ -312,11 +265,11 @@ final class NativeAdContainerView: NativeAdView {
                 rootView: NativeAdTextHostingView(
                     text: advertiser,
                     font: .system(size: 10),
-                    secondary: true,
-                    lineLimit: 1
+                    secondary: true
                 )
             )
             assetHostingControllers.append(advertiserController)
+            advertiserController.sizingOptions = .intrinsicContentSize
             let advertiserView = advertiserController.view!
             advertiserView.backgroundColor = .clear
             advertiserView.isUserInteractionEnabled = false
@@ -333,6 +286,7 @@ final class NativeAdContainerView: NativeAdView {
                 )
             )
             assetHostingControllers.append(ctaController)
+            ctaController.sizingOptions = .intrinsicContentSize
             let ctaView = ctaController.view!
             ctaView.backgroundColor = .clear
             ctaView.isUserInteractionEnabled = false
@@ -343,25 +297,27 @@ final class NativeAdContainerView: NativeAdView {
         let hasMedia =
             nativeAd.mediaContent.hasVideoContent || nativeAd.mediaContent.mainImage != nil
         if hasMedia {
+            let mediaSize: CGFloat = nativeAd.mediaContent.hasVideoContent ? 120 : 64
             let mediaView = MediaView()
             mediaView.translatesAutoresizingMaskIntoConstraints = false
-            mediaView.contentMode = .scaleAspectFill
+            mediaView.contentMode = .scaleAspectFit
             mediaView.clipsToBounds = true
             mediaView.layer.cornerRadius = 8
             mediaView.mediaContent = nativeAd.mediaContent
             contentStack.addArrangedSubview(mediaView)
             NSLayoutConstraint.activate([
-                mediaView.widthAnchor.constraint(equalToConstant: 120),
-                mediaView.heightAnchor.constraint(equalToConstant: 120),
+                mediaView.widthAnchor.constraint(equalToConstant: mediaSize),
+                mediaView.heightAnchor.constraint(equalToConstant: mediaSize),
             ])
             self.mediaView = mediaView
-            sideViewHeight = 120
+            sideViewHeight = mediaSize
             hasSideView = true
-        } else if let icon = nativeAd.icon?.image {
+        }
+        if let icon = nativeAd.icon?.image {
             let iconController = UIHostingController(
                 rootView: NativeAdIconHostingView(
                     image: icon,
-                    size: setting.icon
+                    size: iconSize
                 )
             )
             assetHostingControllers.append(iconController)
@@ -369,14 +325,18 @@ final class NativeAdContainerView: NativeAdView {
             iconView.backgroundColor = .clear
             iconView.isUserInteractionEnabled = false
             iconView.translatesAutoresizingMaskIntoConstraints = false
-            contentStack.addArrangedSubview(iconView)
+            if hasMedia {
+                headlineStack.insertArrangedSubview(iconView, at: 0)
+            } else {
+                contentStack.addArrangedSubview(iconView)
+                sideViewHeight = iconSize
+                hasSideView = true
+            }
             NSLayoutConstraint.activate([
-                iconView.widthAnchor.constraint(equalToConstant: setting.icon),
-                iconView.heightAnchor.constraint(equalToConstant: setting.icon),
+                iconView.widthAnchor.constraint(equalToConstant: iconSize),
+                iconView.heightAnchor.constraint(equalToConstant: iconSize),
             ])
             self.iconView = iconView
-            sideViewHeight = setting.icon
-            hasSideView = true
         }
         textStack.translatesAutoresizingMaskIntoConstraints = false
         contentStack.addArrangedSubview(textStack)
