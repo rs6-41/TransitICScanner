@@ -68,9 +68,16 @@ struct ListAdView: View {
                             Button(action: {
                                 ads.isDeleteAdsSheet = true
                             }) {
-                                Text(LocalizedStringKey("ads.delete"))
-                                    .fontWeight(.regular)
+                                HStack(spacing:2) {
+                                    Image(systemName:"xmark")
+                                        .font(.system(size:11))
+                                    Text(LocalizedStringKey("ads.delete"))
+                                        .font(.system(size:14))
+                                }
+                                .fontWeight(.semibold)
                             }
+                            .buttonStyle(.bordered)
+                            .tint(.red)
                         }
                     }
                 }
