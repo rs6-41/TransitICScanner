@@ -10,7 +10,159 @@
     },
     {
       "name": "EntryAbility_label",
-      "value": "label"
+      "value": "TransitICScanner"
+    },
+    {
+      "name": "card_list_jp_ic",
+      "value": "交通系ICカード"
+    },
+    {
+      "name": "card_list_cn_tunion",
+      "value": "T-Union（交通聯合）"
+    },
+    {
+      "name": "card_list_hk_octopus",
+      "value": "Octopus（八達通）"
+    },
+    {
+      "name": "card_list_tw_icash",
+      "value": "icash 2.0（愛金卡）"
+    },
+    {
+      "name": "card_list_kr_one_card",
+      "value": "One Card All Pass"
+    },
+    {
+      "name": "card_list_jp_ic_icsca",
+      "value": "icsca"
+    },
+    {
+      "name": "card_list_jp_do_card",
+      "value": "DoCard / Asaca"
+    },
+    {
+      "name": "card_list_jp_okica",
+      "value": "OKICA"
+    },
+    {
+      "name": "card_list_jp_ic_sapica",
+      "value": "SAPICA"
+    },
+    {
+      "name": "card_list_jp_ic_iru_ca",
+      "value": "IruCa"
+    },
+    {
+      "name": "card_list_jp_rapica",
+      "value": "Rapica / いわさきICカード"
+    },
+    {
+      "name": "card_list_jp_nplus",
+      "value": "エヌタス(N+)"
+    },
+    {
+      "name": "card_list_us_clipper",
+      "value": "Clipper"
+    },
+    {
+      "name": "card_list_id_kai",
+      "value": "Kartu Multi Trip"
+    },
+    {
+      "name": "card_list_sp_ezlink",
+      "value": "EZ-Link"
+    },
+    {
+      "name": "other_regions",
+      "value": "他の地域"
+    },
+    {
+      "name": "region_east_asia",
+      "value": "東アジア"
+    },
+    {
+      "name": "region_japan_local",
+      "value": "日本（地方）"
+    },
+    {
+      "name": "region_south_east_asia",
+      "value": "東南アジア"
+    },
+    {
+      "name": "region_north_america",
+      "value": "北アメリカ"
+    },
+    {
+      "name": "card_list_notice",
+      "value": "各ブランドは本アプリの提携・承認関係にありません。\nスキャン結果は参考用です。"
+    },
+    {
+      "name": "card_list_title",
+      "value": "交通カード"
+    },
+    {
+      "name": "back",
+      "value": "戻る"
+    },
+    {
+      "name": "result_done",
+      "value": "完了"
+    },
+    {
+      "name": "result_name",
+      "value": "表示名"
+    },
+    {
+      "name": "result_icon",
+      "value": "アイコン"
+    },
+    {
+      "name": "result_info",
+      "value": "カード情報"
+    },
+    {
+      "name": "result_balance",
+      "value": "カード残高"
+    },
+    {
+      "name": "result_category",
+      "value": "種別"
+    },
+    {
+      "name": "result_jpic",
+      "value": "交通系IC"
+    },
+    {
+      "name": "result_type",
+      "value": "カードタイプ"
+    },
+    {
+      "name": "result_id",
+      "value": "ID"
+    },
+    {
+      "name": "result_limit",
+      "value": "カードから取得可能な履歴は最新の%d件です。"
+    },
+    {
+      "name": "result_history",
+      "value": "履歴（%d件）"
+    },
+    {
+      "name": "result_new",
+      "value": "新規発行"
+    },
+    {
+      "name": "result_charge",
+      "value": "チャージ"
+    },
+    {
+      "name": "result_ride",
+      "value": "自動改札"
+    },
+    {
+      "name": "result_other",
+      "value": "その他"
     }
   ]
 }

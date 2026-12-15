@@ -3,6 +3,22 @@
     {
       "name": "start_window_background",
       "value": "#FFFFFF"
+    },
+    {
+      "name": "positive",
+      "value": "#238448"
+    },
+    {
+      "name": "negative",
+      "value": "#D54040"
+    },
+    {
+      "name": "balance_text",
+      "value": "#123664"
+    },
+    {
+      "name": "balance_bg",
+      "value": "#DCEBFF"
     }
   ]
 }
