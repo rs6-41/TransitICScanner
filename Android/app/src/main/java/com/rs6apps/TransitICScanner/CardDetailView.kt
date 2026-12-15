@@ -1,27 +1,29 @@
 package com.rs6apps.TransitICScanner
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.*
+import androidx.compose.material.icons.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
+import androidx.compose.ui.res.*
+import androidx.compose.ui.semantics.*
 
 @Composable
 fun CardDetailView(
-    card: CardInfo,
     isFavorite: Boolean,
     onFavoriteChange: (Boolean) -> Unit,
-    onBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    BackHandler(onBack = onBack)
-
-    Column(modifier = modifier) {
-        TextButton(onClick = onBack) { Text("戻る") }
-        ListItem(headlineContent = { Text(card.displayName(), style = MaterialTheme.typography.headlineMedium) })
-        ListItem(
-            headlineContent = { Text("お気に入り") },
-            trailingContent = { Switch(checked = isFavorite, onCheckedChange = onFavoriteChange) }
-        )
+    Surface(modifier = modifier) {
+        Column {
+            ListItem(
+                headlineContent = { Text(stringResource(R.string.favorite)) },
+                leadingContent = { Icon(if (isFavorite) Icons.Rounded.Star else Icons.Rounded.StarBorder, null) },
+                trailingContent = { Switch(checked = isFavorite, onCheckedChange = null) },
+                modifier = Modifier.toggleable(isFavorite, role = Role.Switch, onValueChange = onFavoriteChange)
+            )
+        }
     }
 }
