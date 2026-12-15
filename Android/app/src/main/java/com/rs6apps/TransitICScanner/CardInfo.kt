@@ -20,13 +20,42 @@ data class CardInfo(
 
 typealias AnyView = @Composable () -> Unit
 
-enum class AreaType { jp }
-enum class RegionType { eastAsia }
-enum class CardID { jpIC }
+enum class AreaType { jp, cn, hk, tw, kr, us, id, sg }
+enum class RegionType { eastAsia, southEastAsia }
+enum class CardID {
+    jpIC,
+    cnTunion,
+    hkOctopus,
+    twICash,
+    krOneCard,
+    jpIC_icsca,
+    jpDoCard,
+    jpOKICA,
+    jpIC_SAPICA,
+    jpIC_IruCa,
+    jpRapica,
+    jpNplus,
+    usClipper,
+    idKAI,
+    spEZLink
+}
 enum class ScanType { nfc }
-enum class PollingOption { iso18092 }
-enum class CurrencyType { jpy }
-enum class ConverterType { jpIC }
+enum class PollingOption { iso18092, iso14443 }
+enum class CurrencyType { jpy, rmb, hkd, ntd, krw, usd, idr, sgd }
+enum class ConverterType {
+    jpIC,
+    cnTunion,
+    hkOctopus,
+    twICash,
+    krOneCard,
+    jpDoCard,
+    jpOKICA,
+    jpRapica,
+    jpNplus,
+    usClipper,
+    idKAI,
+    spEZLink
+}
 
 data class ScanOption(
     val id: CardID,
@@ -38,7 +67,7 @@ data class ScanOption(
     val historyCount: Int,
     val currencyType: CurrencyType,
     val converter: ConverterType,
-    val scrapingView: (() -> AnyView)?
+    val scrapingView: (() -> AnyView)? = null
 ) {
     val name: String get() = id.name
 }

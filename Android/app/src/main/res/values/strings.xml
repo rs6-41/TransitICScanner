@@ -1,4 +1,18 @@
 <resources>
     <string name="app_name">TransitICScanner</string>
     <string name="card_list_jp_ic">交通系ICカード</string>
+    <string name="card_list_cn_tunion">T-Union（交通聯合）</string>
+    <string name="card_list_hk_octopus">Octopus（八達通）</string>
+    <string name="card_list_tw_icash">icash 2.0（愛金卡）</string>
+    <string name="card_list_kr_one_card">One Card All Pass</string>
+    <string name="card_list_jp_ic_icsca">icsca</string>
+    <string name="card_list_jp_do_card">DoCard / Asaca</string>
+    <string name="card_list_jp_okica">OKICA</string>
+    <string name="card_list_jp_ic_sapica">SAPICA</string>
+    <string name="card_list_jp_ic_iru_ca">IruCa</string>
+    <string name="card_list_jp_rapica">Rapica / いわさきICカード</string>
+    <string name="card_list_jp_nplus">エヌタス(N+)</string>
+    <string name="card_list_us_clipper">Clipper</string>
+    <string name="card_list_id_kai">Kartu Multi Trip</string>
+    <string name="card_list_sp_ezlink">EZ-Link</string>
 </resources>
