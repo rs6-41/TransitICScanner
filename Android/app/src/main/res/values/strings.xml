@@ -24,4 +24,21 @@
     <string name="card_list_title">交通カード</string>
     <string name="favorite">お気に入り</string>
     <string name="back">戻る</string>
+    <string name="show_sample">スキャン結果のサンプルを表示</string>
+    <string name="result_sample">サンプル表示・変更は保存されません</string>
+    <string name="result_done">完了</string>
+    <string name="result_name">表示名</string>
+    <string name="result_icon">アイコン</string>
+    <string name="result_info">カード情報</string>
+    <string name="result_balance">カード残高</string>
+    <string name="result_category">種別</string>
+    <string name="result_jpic">交通系IC</string>
+    <string name="result_type">カードタイプ</string>
+    <string name="result_id">ID</string>
+    <string name="result_limit">カードから取得可能な履歴は最新の%1$d件です。</string>
+    <string name="result_history">履歴（%1$d件）</string>
+    <string name="result_new">新規発行</string>
+    <string name="result_charge">チャージ</string>
+    <string name="result_ride">自動改札</string>
+    <string name="result_other">その他</string>
 </resources>
