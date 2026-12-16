@@ -57,17 +57,21 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun CardList(modifier: Modifier = Modifier) {
     var selectedCardId by rememberSaveable { mutableStateOf<String?>(null) }
-    var favorites by rememberSaveable { mutableStateOf(listOf<String>()) }
     var selectedRegion by rememberSaveable { mutableStateOf<RegionType?>(null) }
     val regionState = rememberLazyListState()
     val listState = key(selectedRegion) { rememberLazyListState() }
 
     val card = relCards.find { it.scanOption.name == selectedCardId }
     val region = regionLists.find { it.first == selectedRegion }
-    val goBack: () -> Unit = {
-        if (card != null) selectedCardId = null else selectedRegion = null
+
+    val sample = card?.let { it.sample ?: ResultSample(0.0, "0000000000000000", it.displayName(), emptyList()) }
+    if (sample != null) {
+        ResultView(result = sample, onDone = { selectedCardId = null })
+        return
     }
-    BackHandler(enabled = card != null || region != null, onBack = goBack)
+
+    val goBack: () -> Unit = { selectedRegion = null }
+    BackHandler(enabled = region != null, onBack = goBack)
 
     Scaffold(
         modifier = modifier,
@@ -75,13 +79,13 @@ fun CardList(modifier: Modifier = Modifier) {
             TopAppBar(
                 title = {
                     Text(
-                        card?.displayName() ?: stringResource(region?.first?.title ?: R.string.card_list_title),
+                        stringResource(region?.first?.title ?: R.string.card_list_title),
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis
                     )
                 },
                 navigationIcon = {
-                    if (region != null || card != null) {
+                    if (region != null) {
                         IconButton(onClick = goBack) {
                             Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back))
                         }
@@ -92,14 +96,6 @@ fun CardList(modifier: Modifier = Modifier) {
     ) { padding ->
         val content = Modifier.fillMaxSize().padding(padding)
         when {
-            card != null -> {
-                val id = card.scanOption.name
-                CardDetailView(
-                    isFavorite = id in favorites,
-                    onFavoriteChange = { favorites = if (it) favorites + id else favorites - id },
-                    modifier = content
-                )
-            }
             region == null -> LazyColumn(modifier = content, state = regionState) {
                 // item(key = "currentLocationSection") { }
                 item { SectionTitle(R.string.other_regions) }
@@ -124,12 +120,6 @@ fun CardList(modifier: Modifier = Modifier) {
                             headlineContent = { Text(item.displayName()) },
                             leadingContent = {
                                 Icon(Icons.Rounded.CreditCard, null, tint = MaterialTheme.colorScheme.primary)
-                            },
-                            trailingContent = {
-                                if (id in favorites) {
-                                    Icon(Icons.Rounded.Star, stringResource(R.string.favorite),
-                                        tint = MaterialTheme.colorScheme.primary)
-                                }
                             },
                             modifier = Modifier.clickable { selectedCardId = id }
                         )
