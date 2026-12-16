@@ -101,6 +101,18 @@
       "value": "交通カード"
     },
     {
+      "name": "tab_scan",
+      "value": "スキャン"
+    },
+    {
+      "name": "tab_history",
+      "value": "マイカード"
+    },
+    {
+      "name": "tab_setting",
+      "value": "設定"
+    },
+    {
       "name": "back",
       "value": "戻る"
     },
