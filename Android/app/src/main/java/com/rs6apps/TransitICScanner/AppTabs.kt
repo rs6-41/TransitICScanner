@@ -1,5 +1,8 @@
 package com.rs6apps.TransitICScanner
 
+import android.content.Context
+import android.content.ContextWrapper
+import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -11,6 +14,7 @@ import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.CreditCard
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -20,17 +24,25 @@ import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 
 // iOS の TabView（スキャン / 履歴 / 設定）に対応する。開発用のツールタブはこのアプリでは出さない。
 enum class AppTab(val label: Int, val icon: ImageVector) {
@@ -46,36 +58,82 @@ private const val wideScreenMinWidthDp = 600
 // アプリバーはこの画面が1つだけ持つ。
 // - スキャンタブで地域を開いたときは地域名と戻る操作
 // - カードの結果画面を開いたときは表示名・戻る・完了（結果画面の内容は ResultView が持つ）
+//
+// カードをタップすると読み取りを開始する（iOS の ListButton の ScanningButton に相当）。
+// 「サンプル」ボタンは従来どおりサンプルの結果を開く。
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppTabs(modifier: Modifier = Modifier) {
     var selected by rememberSaveable { mutableStateOf(AppTab.Scan) }
     var selectedRegionType by rememberSaveable { mutableStateOf<RegionType?>(null) }
-    var selectedCardId by rememberSaveable { mutableStateOf<String?>(null) }
+    var openedResult by remember { mutableStateOf<ResultSample?>(null) }
     val isWide = LocalConfiguration.current.screenWidthDp >= wideScreenMinWidthDp
 
     val region = regionLists.find { it.first == selectedRegionType }
-    val card = relCards.find { it.scanOption.name == selectedCardId }
-    val sample = card?.let { it.sample ?: ResultSample(0.0, "0000000000000000", it.displayName(), emptyList()) }
-    // 結果画面の表示名。カードを開き直すたびに種類名から始まる。
-    var resultName by rememberSaveable(selectedCardId) { mutableStateOf(sample?.displayType().orEmpty()) }
     val showsScan = selected == AppTab.Scan
-    val showsResult = sample != null && showsScan
+    val showsResult = openedResult != null && showsScan
+
+    // 結果画面の表示名。結果を開き直すたびに種類名から始まる。
+    var resultName by remember(openedResult) { mutableStateOf(openedResult?.displayType().orEmpty()) }
+
+    // 読み取り（NFC）。画面を離れる・一時停止するときは止める。
+    val context = LocalContext.current
+    val activity = remember(context) { context.findComponentActivity() }
+    val scanner = remember { NFCScanner() }
+    val scanning by scanner.isScanning.collectAsState()
+    val scanError by scanner.scanError.collectAsState()
+    val scanMessage by scanner.alertMessage.collectAsState()
+    val scanResult by scanner.result.collectAsState()
+    val cardNames = relCards.associate { it.scanOption.name to it.displayName() }
+    // iOS の scan.message は nameShort を使う
+    val cardShortNames = relCards.associate { it.scanOption.name to it.shortName() }
+
+    DisposableEffect(activity) {
+        val owner = activity ?: return@DisposableEffect onDispose {}
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_PAUSE) scanner.cancel()
+        }
+        owner.lifecycle.addObserver(observer)
+        onDispose {
+            owner.lifecycle.removeObserver(observer)
+            scanner.cancel()
+        }
+    }
+
+    LaunchedEffect(scanResult) {
+        val result = scanResult ?: return@LaunchedEffect
+        openedResult = result.toResultSample()
+        scanner.clearResult()
+    }
 
     val goBackToRegions: () -> Unit = { selectedRegionType = null }
-    val closeResult: () -> Unit = { selectedCardId = null }
+    val closeResult: () -> Unit = { openedResult = null }
     BackHandler(enabled = showsScan && !showsResult && region != null, onBack = goBackToRegions)
+    BackHandler(enabled = showsResult, onBack = closeResult)
+
+    val onCardSelected: (String) -> Unit = { id ->
+        val card = relCards.find { it.scanOption.name == id }
+        if (card != null && activity != null) {
+            scanner.readerSetup(activity, card.scanOption, cardShortNames[id].orEmpty())
+        }
+    }
+    val onSampleSelected: (String) -> Unit = { id ->
+        openedResult = relCards.find { it.scanOption.name == id }?.let { card ->
+            card.sample ?: ResultSample(0.0, "0000000000000000", cardNames[id].orEmpty(), emptyList())
+        }
+    }
 
     val titleRes = if (showsScan) region?.first?.title ?: R.string.card_list_title else selected.label
+    val result = openedResult
 
     Scaffold(
         modifier = modifier,
         topBar = {
-            if (sample != null && showsScan) {
+            if (result != null && showsScan) {
                 TopAppBar(
                     title = {
                         Text(
-                            resultName.ifBlank { sample.displayType() },
+                            resultName.ifBlank { result.displayType() },
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )
@@ -136,8 +194,8 @@ fun AppTabs(modifier: Modifier = Modifier) {
             }
             Box(Modifier.weight(1f)) {
                 when {
-                    sample != null && showsScan -> ResultView(
-                        result = sample,
+                    result != null && showsScan -> ResultView(
+                        result = result,
                         name = resultName,
                         onNameChange = { resultName = it },
                         onDone = closeResult
@@ -145,7 +203,8 @@ fun AppTabs(modifier: Modifier = Modifier) {
                     showsScan -> CardList(
                         region = region,
                         onRegionSelected = { selectedRegionType = it },
-                        onCardSelected = { selectedCardId = it },
+                        onCardSelected = onCardSelected,
+                        onSampleSelected = onSampleSelected,
                         modifier = Modifier.fillMaxSize()
                     )
                     // 表示先の画面はまだ空。アプリバーにタブ名が出る。
@@ -154,4 +213,31 @@ fun AppTabs(modifier: Modifier = Modifier) {
             }
         }
     }
+
+    if (scanning) {
+        AlertDialog(
+            onDismissRequest = { scanner.cancel() },
+            title = { Text(stringResource(R.string.scan_title)) },
+            text = { Text(scanMessage) },
+            confirmButton = {
+                TextButton(onClick = { scanner.cancel() }) { Text(stringResource(R.string.scan_cancel)) }
+            }
+        )
+    }
+    scanError?.let { message ->
+        AlertDialog(
+            onDismissRequest = { scanner.clearError() },
+            title = { Text(stringResource(R.string.scan_error_title)) },
+            text = { Text(message) },
+            confirmButton = {
+                TextButton(onClick = { scanner.clearError() }) { Text(stringResource(R.string.dialog_ok)) }
+            }
+        )
+    }
+}
+
+private tailrec fun Context.findComponentActivity(): ComponentActivity? = when (this) {
+    is ComponentActivity -> this
+    is ContextWrapper -> baseContext.findComponentActivity()
+    else -> null
 }
