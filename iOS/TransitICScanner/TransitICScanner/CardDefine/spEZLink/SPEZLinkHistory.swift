@@ -62,9 +62,9 @@ enum SPEZLinkHistory {
         return stride(from: 0, to: bytes.count, by: 16).compactMap { offset in
             let record = bytes[offset..<(offset + 16)]
             guard !record.allSatisfy({ $0 == 0 }) else { return nil }
-            let rawAmount = record.dropFirst().prefix(3).reduce(0) { ($0 << 8) | Int($1) }
-            let cents = rawAmount >= 0x800000 ? rawAmount - 0x1000000 : rawAmount
-            let seconds = record.dropFirst(4).prefix(4).reduce(0) { ($0 << 8) | Int($1) }
+            guard let fields = SpEZLinkProtocol.history(Array(record)) else { return nil }
+            let cents = fields.amountCents
+            let seconds = fields.seconds
             let date = calendar.dateComponents(
                 [.year, .month, .day, .hour, .minute, .second],
                 from: epoch.addingTimeInterval(TimeInterval(seconds))
@@ -72,7 +72,7 @@ enum SPEZLinkHistory {
             let id = SHA256.hash(data: Data(record)).prefix(8).reduce(UInt64(0)) { ($0 << 8) | UInt64($1) }
             let amount = Double(cents) / 100
             return ResultHistory(
-                processType: bytes[offset], date: date, balance: amount, amount: amount,
+                processType: UInt8(fields.processType), date: date, balance: amount, amount: amount,
                 lineIn: 0, stationIn: 0, lineOut: 0, stationOut: 0,
                 transactionId: Int(truncatingIfNeeded: id)
             )

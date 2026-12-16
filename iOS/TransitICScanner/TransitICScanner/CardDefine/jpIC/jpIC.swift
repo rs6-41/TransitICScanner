@@ -217,8 +217,8 @@ extension NFCScannerModel {
     //MARK: 残高を取得する
     func jpICBalance(_ felicaTag: any FeliCaTagReading) async -> Int? {
         await withCheckedContinuation { continuation in
-            let serviceCode = Data([0x00, 0x8B].reversed())
-            let blockList = [Data([0x80, 0x00])]
+            let serviceCode = Data(JpICProtocol.balanceService)
+            let blockList = JpICProtocol.balanceBlocks(1).flatMap { $0 }.map { Data($0) }
 
             felicaTag.readWithoutEncryption(serviceCodeList: [serviceCode], blockList: blockList) {
                 [weak self] status1, status2, blockData, error in
@@ -238,12 +238,12 @@ extension NFCScannerModel {
                         return
                     }
 
-                    guard let data = blockData.first else {
+                    guard let data = blockData.first, let fields = JpICProtocol.balance(Array(data)) else {
                         continuation.resume(returning: nil)
                         return
                     }
 
-                    let balance = data.toIntReversed(11, 12)
+                    let balance = fields.balance
                     continuation.resume(returning: Int(balance))
                 }
             }
@@ -253,15 +253,9 @@ extension NFCScannerModel {
     //MARK: 履歴を取得する
     func jpICHistory(_ felicaTag: any FeliCaTagReading, count: Int = 20) async -> [ResultHistory]? {
         await withCheckedContinuation { continuation in
-            let serviceCode = Data([0x0F, 0x09])
-            let blockCount = min(max(count, 1), 20)
-            let blocksPerRead = 10
-
-            let blockLists = stride(from: 0, to: blockCount, by: blocksPerRead).map { start in
-                let end = min(start + blocksPerRead, blockCount)
-                return (start..<end).map {
-                    Data([0x80, UInt8($0)])
-                }
+            let serviceCode = Data(JpICProtocol.historyService)
+            let blockLists = JpICProtocol.historyBlocks(max(count, 1)).map { chunk in
+                chunk.map { Data($0) }
             }
 
             @MainActor
@@ -306,14 +300,11 @@ extension NFCScannerModel {
                         Log.debug("bytes:\(bytes)")
 
                         //解析
-                        let rawDate = UInt16(bytes[4]) << 8 | UInt16(bytes[5])
-                        let transactionId =
-                            (Int(bytes[13]) << 8) | Int(bytes[14])
-                        let balance = Double(Int(bytes[11]) << 8 | Int(bytes[10]))
+                        guard let fields = JpICProtocol.history(bytes) else { return nil }
+                        let transactionId = fields.transactionId
+                        let balance = Double(fields.balance)
                         let date = DateComponents(
-                            year: Int((rawDate >> 9) & 0x7F) + 2000,
-                            month: Int((rawDate >> 5) & 0x0F),
-                            day: Int(rawDate & 0x1F)
+                            year: fields.year, month: fields.month, day: fields.day
                         )
 
                         //空データを弾く
@@ -322,14 +313,14 @@ extension NFCScannerModel {
                         }
 
                         return ResultHistory(
-                            processType: bytes[1],
+                            processType: UInt8(fields.processType),
                             date: date,
                             balance: balance,
                             amount: nil,
-                            lineIn: bytes[6],
-                            stationIn: bytes[7],
-                            lineOut: bytes[8],
-                            stationOut: bytes[9],
+                            lineIn: UInt8(fields.lineIn),
+                            stationIn: UInt8(fields.stationIn),
+                            lineOut: UInt8(fields.lineOut),
+                            stationOut: UInt8(fields.stationOut),
                             transactionId: transactionId
                         )
                     }

@@ -104,15 +104,17 @@ extension NFCScannerModel {
         // 3. Select main ADF (tag 0x4F if present, else fallback to D4100000030001)
         // 4. Use balance APDU descriptor if present, else use default documented balance APDU
 
-        let configDFAID = Data([0xA0, 0x00, 0x00, 0x04, 0x52, 0x00, 0x01])  // A0000004520001
-        let defaultOneCardADFAID = Data([0xD4, 0x10, 0x00, 0x00, 0x03, 0x00, 0x01])
+        let configDFAID = Data(KrOneCardProtocol.configPayload)  // A0000004520001
+        let defaultOneCardADFAID = Data(KrOneCardProtocol.fallbackPayload)
         var selectedCardType = "Unknown"
 
         // Step 1: Select Config DF
         Log.debug("Selecting Config DF AID: \(configDFAID.map { String(format: "%02X", $0) }.joined())")
         guard
             let (configFCI, sw1, sw2) = await krOneCardSendAPDU(
-                send, ins: 0xA4, p1: 0x04, p2: 0x00, data: configDFAID, le: 256, cla: 0x00),
+                send, ins: KrOneCardProtocol.configHeader[1],
+                p1: KrOneCardProtocol.configHeader[2], p2: KrOneCardProtocol.configHeader[3],
+                data: configDFAID, le: KrOneCardProtocol.configLe, cla: KrOneCardProtocol.configHeader[0]),
             sw1 == 0x90 && sw2 == 0x00
         else {
             return nil
@@ -143,7 +145,9 @@ extension NFCScannerModel {
         Log.debug("Selecting main ADF AID: \(adfAID.map { String(format: "%02X", $0) }.joined())")
         guard
             let (adfFCI, sw1b, sw2b) = await krOneCardSendAPDU(
-                send, ins: 0xA4, p1: 0x04, p2: 0x00, data: adfAID, le: 256, cla: 0x00),
+                send, ins: KrOneCardProtocol.fallbackHeader[1],
+                p1: KrOneCardProtocol.fallbackHeader[2], p2: KrOneCardProtocol.fallbackHeader[3],
+                data: adfAID, le: KrOneCardProtocol.fallbackLe, cla: KrOneCardProtocol.fallbackHeader[0]),
             sw1b == 0x90 && sw2b == 0x00
         else {
             return nil
@@ -288,7 +292,8 @@ extension NFCScannerModel {
     /// Returns balance as UInt32 (KRW, no division).
     private func krOneCardGetBalance(_ send: APDUSend, _ apduDesc: (UInt8, UInt8, UInt8, UInt8, Int)?) async -> Double?
     {
-        let command = apduDesc ?? (0x90, 0x4C, 0x00, 0x00, 4)
+        let header = KrOneCardProtocol.balanceHeader
+        let command = apduDesc ?? (header[0], header[1], header[2], header[3], KrOneCardProtocol.balanceLe)
         let (cla, ins, p1, p2, le) = command
 
         guard
@@ -324,10 +329,8 @@ extension NFCScannerModel {
         }
 
         // 残高はビッグエンディアン 4 byte（KRW）
-        let balance =
-            UInt32(response[0]) << 24 | UInt32(response[1]) << 16 | UInt32(response[2]) << 8 | UInt32(response[3])
-
-        return Double(balance)
+        guard let fields = KrOneCardProtocol.balance(Array(response)) else { return nil }
+        return Double(fields.balance)
     }
 
     // MARK: - Card type name mapping
@@ -480,49 +483,49 @@ extension NFCScannerModel {
     ) async -> [ResultHistory]? {
         var logs: [ResultHistory] = []
 
-        let recordLength = 52
+        let recordLength = KrOneCardProtocol.readLe
 
         // KS X 6924 transaction history is stored in EFTRANS. Android implementations
         // expose it through SFI 4 (and sometimes mirrored SFI 5). The Config DF
         // descriptor SFI=3 is not the transaction record file on these cards.
-        for sfi in [UInt8(4)] {
+        for sfi in [KrOneCardProtocol.readHeader[3] >> 3] {
             Log.debug("Reading Korea OneCard transaction records SFI: \(sfi)")
 
             if sfi == 4 {
-                let efTrans = Data([0x00, 0x03])
+                let efTrans = Data(KrOneCardProtocol.efTransPayload)
                 _ = await krOneCardSendAPDU(
                     send,
-                    ins: 0xA4,
-                    p1: 0x00,
-                    p2: 0x0C,
+                    ins: KrOneCardProtocol.efTransHeader[1],
+                    p1: KrOneCardProtocol.efTransHeader[2],
+                    p2: KrOneCardProtocol.efTransHeader[3],
                     data: efTrans,
-                    le: 256,
-                    cla: 0x00
+                    le: KrOneCardProtocol.efTransLe,
+                    cla: KrOneCardProtocol.efTransHeader[0]
                 )
             }
 
             for record in 1...20 {
-                let p2 = (sfi << 3) | 0x04
+                let p2 = KrOneCardProtocol.readHeader[3]
 
                 var readResult = await krOneCardSendAPDU(
                     send,
-                    ins: 0xB2,
+                    ins: KrOneCardProtocol.readHeader[1],
                     p1: UInt8(record),
                     p2: p2,
                     data: Data(),
                     le: recordLength,
-                    cla: 0x00
+                    cla: KrOneCardProtocol.readHeader[0]
                 )
 
                 if let (_, sw1, sw2) = readResult, sw1 == 0x6C {
                     readResult = await krOneCardSendAPDU(
                         send,
-                        ins: 0xB2,
+                        ins: KrOneCardProtocol.readHeader[1],
                         p1: UInt8(record),
                         p2: p2,
                         data: Data(),
                         le: Int(sw2),
-                        cla: 0x00
+                        cla: KrOneCardProtocol.readHeader[0]
                     )
                 }
 
@@ -569,15 +572,15 @@ extension NFCScannerModel {
             return nil
         }
 
-        let processType = bytes[0]
-
-        let balance = Double(
-            (UInt32(bytes[2]) << 24) | (UInt32(bytes[3]) << 16) | (UInt32(bytes[4]) << 8) | UInt32(bytes[5]))
-        let transactionId = Int(
-            (UInt32(bytes[6]) << 24) | (UInt32(bytes[7]) << 16) | (UInt32(bytes[8]) << 8) | UInt32(bytes[9]))
-        let amount = Double(
-            (UInt32(bytes[10]) << 24) | (UInt32(bytes[11]) << 16) | (UInt32(bytes[12]) << 8) | UInt32(bytes[13]))
-        let date = krOneCardDecodeBCDDate(bytes[26...32])
+        guard let fields = KrOneCardProtocol.history(bytes) else { return nil }
+        let processType = UInt8(fields.processType)
+        let balance = Double(fields.balance)
+        let transactionId = fields.transactionId
+        let amount = Double(fields.amount)
+        let date = DateComponents(
+            year: fields.year, month: fields.month, day: fields.day,
+            hour: fields.hour, minute: fields.minute, second: fields.second
+        )
 
         Log.debug(
             "Korea OneCard Transaction type=\(String(format: "%02X", processType)) amount=\(amount) balance=\(balance) transaction=\(transactionId) date=\(date)"

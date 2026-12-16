@@ -168,8 +168,8 @@ extension NFCScannerModel {
         guard
             let data = await jpDoCardRead(
                 felicaTag,
-                service: Data([0x0F, 0x01]),
-                blocks: [0],
+                service: Data(JpDoCardProtocol.historyService),
+                blocks: [UInt8(JpDoCardProtocol.historyStart)],
                 fullLog: fullLog
             )?.first
         else {
@@ -216,7 +216,7 @@ extension NFCScannerModel {
 
         let blockCount = min(
             max(count, 1),
-            20
+            JpDoCardProtocol.historyCount
         )
 
         let creationDateComponents =
@@ -244,8 +244,8 @@ extension NFCScannerModel {
             guard
                 let data = await jpDoCardRead(
                     felicaTag,
-                    service: Data([0x0F, 0x01]),
-                    blocks: [UInt8(blockIndex)],
+                    service: Data(JpDoCardProtocol.historyService),
+                    blocks: [UInt8(JpDoCardProtocol.historyStart + blockIndex)],
                     fullLog: fullLog
                 )?.first
             else {
@@ -276,17 +276,13 @@ extension NFCScannerModel {
                 continue
             }
 
-            let month = Int(bytes[0])
-            let day = Int(bytes[1])
-
-            let dateRaw =
-                (Int(bytes[4]) << 8) | Int(bytes[5])
-
-            let sequence = Int(bytes[11])
-            let processType = bytes[12]
-
-            let balance =
-                (Int(bytes[14]) << 8) | Int(bytes[15])
+            guard let fields = JpDoCardProtocol.history(bytes) else { continue }
+            let month = fields.month
+            let day = fields.day
+            let dateRaw = fields.dateRaw
+            let sequence = fields.transactionId
+            let processType = UInt8(fields.processType)
+            let balance = fields.balance
 
             fullLog?.append(
                 String(
@@ -388,10 +384,10 @@ extension NFCScannerModel {
                 date: date,
                 balance: Double(balance),
                 amount: amount,
-                lineIn: bytes[2],
-                stationIn: bytes[3],
-                lineOut: bytes[6],
-                stationOut: bytes[7],
+                lineIn: UInt8(fields.lineIn),
+                stationIn: UInt8(fields.stationIn),
+                lineOut: UInt8(fields.lineOut),
+                stationOut: UInt8(fields.stationOut),
                 transactionId: sequence
             )
 
@@ -570,8 +566,8 @@ extension NFCScannerModel {
         guard
             let data = await jpDoCardRead(
                 felicaTag,
-                service: Data([0x4B, 0x00]),
-                blocks: [0],
+                service: Data(JpDoCardProtocol.issueService),
+                blocks: [UInt8(JpDoCardProtocol.issueStart)],
                 fullLog: fullLog
             )?.first
         else {

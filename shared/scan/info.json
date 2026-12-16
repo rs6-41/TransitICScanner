@@ -1,0 +1,769 @@
+{
+  "cnTunion": {
+    "logo": "cnTunion_beijing",
+    "name": "cardList.cnTunion",
+    "sortName": "cardList.cnTunion.sortName",
+    "area": "cn",
+    "countryCode": [
+      "cn",
+      "hk",
+      "mo"
+    ],
+    "prefectures": null,
+    "regionOption": null,
+    "description": "cardList.cnTunion.description",
+    "scannedDescription": "",
+    "searchWords": [
+      "zhongguojiaotonglianhe"
+    ],
+    "sample": {
+      "history": [
+        {
+          "processType": 2,
+          "date": "sampleDay2",
+          "balance": 300,
+          "amount": 100,
+          "lineIn": 17,
+          "stationIn": 17,
+          "lineOut": 17,
+          "stationOut": 17,
+          "transactionId": 151
+        },
+        {
+          "processType": 4,
+          "date": "sampleDay3",
+          "balance": 295,
+          "amount": 15,
+          "lineIn": 17,
+          "stationIn": 17,
+          "lineOut": 17,
+          "stationOut": 17,
+          "transactionId": 152
+        }
+      ],
+      "balance": 295.0,
+      "idm": "03104770012345678901",
+      "type": "上海公共交通卡"
+    }
+  },
+  "hkOctopus": {
+    "logo": "hkOctopus",
+    "name": "cardList.hkOctopus",
+    "sortName": "cardList.hkOctopus.sortName",
+    "area": "hk",
+    "countryCode": [
+      "hk"
+    ],
+    "prefectures": null,
+    "regionOption": null,
+    "description": "cardList.hkOctopus.description",
+    "scannedDescription": "",
+    "searchWords": [
+      "badatong",
+      "baat3daat6tung1",
+      "baatdaattung"
+    ],
+    "sample": {
+      "history": [],
+      "balance": 300.0,
+      "idm": "012467574734EB05",
+      "type": ""
+    }
+  },
+  "idKAI": {
+    "logo": "idKAI",
+    "name": "cardList.idKAI",
+    "sortName": "cardList.idKAI.sortName",
+    "area": "id",
+    "countryCode": [
+      "id"
+    ],
+    "prefectures": [
+      "Jakarta"
+    ],
+    "regionOption": "southEastAsia",
+    "description": "cardList.idKAI.description",
+    "scannedDescription": "idKAI.scand.description",
+    "searchWords": [
+      "KAI",
+      "Commuter",
+      "Kartu Multi Trip",
+      "KMT",
+      "Jakarta",
+      "Indonesia"
+    ],
+    "sample": {
+      "history": [],
+      "balance": 4000,
+      "idm": "0127FFFFFFFF6EAB",
+      "type": "card.idKAI"
+    }
+  },
+  "jpDoCard": {
+    "logo": "jpDoCard",
+    "name": "cardList.jpDoCard",
+    "sortName": "cardList.jpDoCard.sortName",
+    "area": "jp",
+    "countryCode": [
+      "jp"
+    ],
+    "prefectures": [
+      "Hokkaido"
+    ],
+    "regionOption": null,
+    "description": "cardList.jpDoCard.description",
+    "scannedDescription": "jpIC.scand.description",
+    "searchWords": [
+      "locate.prefecture.Hokkaido"
+    ],
+    "sample": {
+      "history": [
+        {
+          "processType": 8,
+          "date": "sampleDay2",
+          "balance": 1100,
+          "amount": null,
+          "lineIn": 17,
+          "stationIn": 17,
+          "lineOut": 17,
+          "stationOut": 17,
+          "transactionId": 151
+        },
+        {
+          "processType": 2,
+          "date": "sampleDay3",
+          "balance": 500,
+          "amount": null,
+          "lineIn": 17,
+          "stationIn": 17,
+          "lineOut": 17,
+          "stationOut": 17,
+          "transactionId": 152
+        }
+      ],
+      "balance": 500.0,
+      "idm": "0112E09999B35A10",
+      "type": "card.DoCard"
+    }
+  },
+  "jpIC": {
+    "logo": "jpIC_suica",
+    "name": "cardList.jpIC",
+    "sortName": "cardList.jpIC.sortName",
+    "area": "jp",
+    "countryCode": [
+      "jp"
+    ],
+    "prefectures": null,
+    "regionOption": "eastAsia",
+    "description": "cardList.jpIC.description",
+    "scannedDescription": "jpIC.scand.description",
+    "searchWords": [
+      "card.suica",
+      "jpIC_suica",
+      "card.pasmo",
+      "card.icoca",
+      "card.toica",
+      "card.nimoca",
+      "card.manaca",
+      "すいか",
+      "ぱすも",
+      "いこか",
+      "といか",
+      "にもか",
+      "まなか",
+      "はやかけん",
+      "info.jpIC.cardName.welcome_suica",
+      "info.jpIC.cardName.tourist_pasmo",
+      "cardList.area.jp",
+      "card.company.jr",
+      "じぇーあーる",
+      "にほん",
+      "スイカ",
+      "パスモ",
+      "イコカ",
+      "トイカ",
+      "ニモカ",
+      "マナカ",
+      "ハヤカケン",
+      "suika",
+      "pasumo",
+      "ikoka",
+      "toika",
+      "nimoka",
+      "manaka"
+    ],
+    "sample": {
+      "history": [
+        {
+          "processType": 25,
+          "date": "sampleDay1",
+          "balance": 1000,
+          "amount": null,
+          "lineIn": 0,
+          "stationIn": 0,
+          "lineOut": 0,
+          "stationOut": 0,
+          "transactionId": 150
+        },
+        {
+          "processType": 2,
+          "date": "sampleDay2",
+          "balance": 1500,
+          "amount": null,
+          "lineIn": 3,
+          "stationIn": 13,
+          "lineOut": 0,
+          "stationOut": 0,
+          "transactionId": 151
+        },
+        {
+          "processType": 22,
+          "date": "sampleDay3",
+          "balance": 1099,
+          "amount": null,
+          "lineIn": 3,
+          "stationIn": 13,
+          "lineOut": 37,
+          "stationOut": 7,
+          "transactionId": 152
+        }
+      ],
+      "balance": 1099.0,
+      "idm": "0112031212345678",
+      "type": "card.suica"
+    }
+  },
+  "jpIC_icsca": {
+    "logo": "jpIC_icsca",
+    "name": "cardList.jpIC_icsca",
+    "sortName": "cardList.jpIC_icsca.sortName",
+    "area": "jp",
+    "countryCode": [
+      "jp"
+    ],
+    "prefectures": [
+      "Miyagi"
+    ],
+    "regionOption": null,
+    "description": "cardList.jpIC_icsca.description",
+    "scannedDescription": "jpIC.scand.description",
+    "searchWords": [
+      "locate.prefecture.Miyagi",
+      "いくすか",
+      "card.icsca",
+      "いくすか",
+      "仙台",
+      "sendai",
+      "せんだい"
+    ],
+    "sample": {
+      "history": [
+        {
+          "processType": 2,
+          "date": "sampleDay2",
+          "balance": 1100,
+          "amount": null,
+          "lineIn": 17,
+          "stationIn": 17,
+          "lineOut": 17,
+          "stationOut": 17,
+          "transactionId": 151
+        },
+        {
+          "processType": 22,
+          "date": "sampleDay3",
+          "balance": 500,
+          "amount": null,
+          "lineIn": 17,
+          "stationIn": 17,
+          "lineOut": 17,
+          "stationOut": 17,
+          "transactionId": 152
+        }
+      ],
+      "balance": 500.0,
+      "idm": "0112E0D1C4B93A10",
+      "type": "card.icsca"
+    }
+  },
+  "jpIC_SAPICA": {
+    "logo": "jpIC_SAPICA",
+    "name": "cardList.jpIC_SAPICA",
+    "sortName": "cardList.jpIC_SAPICA.sortName",
+    "area": "jp",
+    "countryCode": [
+      "jp"
+    ],
+    "prefectures": [
+      "Hokkaido"
+    ],
+    "regionOption": null,
+    "description": "cardList.jpIC_SAPICA.description",
+    "scannedDescription": "jpIC.scand.description",
+    "searchWords": [
+      "locate.prefecture.Hokkaido",
+      "jp.sapporo",
+      "さっぽろ",
+      "card.SAPICA",
+      "さぴか",
+      "サッポロ",
+      "サピカ",
+      "sapporo",
+      "hokkaido"
+    ],
+    "sample": {
+      "history": [
+        {
+          "processType": 2,
+          "date": "sampleDay2",
+          "balance": 1100,
+          "amount": null,
+          "lineIn": 17,
+          "stationIn": 17,
+          "lineOut": 17,
+          "stationOut": 17,
+          "transactionId": 151
+        },
+        {
+          "processType": 22,
+          "date": "sampleDay3",
+          "balance": 500,
+          "amount": null,
+          "lineIn": 17,
+          "stationIn": 17,
+          "lineOut": 17,
+          "stationOut": 17,
+          "transactionId": 152
+        }
+      ],
+      "balance": 500.0,
+      "idm": "0112E0D1C2B35A10",
+      "type": "card.SAPICA"
+    }
+  },
+  "jpIC_IruCa": {
+    "logo": "jpIC_iruca",
+    "name": "cardList.jpIC_IruCa",
+    "sortName": "cardList.jpIC_IruCa.sortName",
+    "area": "jp",
+    "countryCode": [
+      "jp"
+    ],
+    "prefectures": [
+      "Kagawa"
+    ],
+    "regionOption": null,
+    "description": "cardList.jpIC_IruCa.description",
+    "scannedDescription": "jpIC.scand.description",
+    "searchWords": [
+      "locate.prefecture.Kagawa",
+      "かがわ",
+      "card.IruCa",
+      "いるか",
+      "card.company.kotoden",
+      "カガワ",
+      "イルカ",
+      "iruka",
+      "kagawa",
+      "ことでん",
+      "高松琴平"
+    ],
+    "sample": {
+      "history": [
+        {
+          "processType": 2,
+          "date": "sampleDay2",
+          "balance": 1100,
+          "amount": null,
+          "lineIn": 17,
+          "stationIn": 17,
+          "lineOut": 17,
+          "stationOut": 17,
+          "transactionId": 151
+        },
+        {
+          "processType": 22,
+          "date": "sampleDay3",
+          "balance": 500,
+          "amount": null,
+          "lineIn": 17,
+          "stationIn": 17,
+          "lineOut": 17,
+          "stationOut": 17,
+          "transactionId": 152
+        }
+      ],
+      "balance": 500.0,
+      "idm": "0112E1232B35A10",
+      "type": "card.IruCa"
+    }
+  },
+  "jpNplus": {
+    "logo": "jpNplus",
+    "name": "cardList.jpNplus",
+    "sortName": "cardList.jpNplus.sortName",
+    "area": "jp",
+    "countryCode": [
+      "jp"
+    ],
+    "prefectures": [
+      "Nagasaki"
+    ],
+    "regionOption": null,
+    "description": "cardList.jpNplus.description",
+    "scannedDescription": "jpIC.scand.description",
+    "searchWords": [
+      "locate.prefecture.Nagasaki",
+      "ながさき",
+      "ナガサキ",
+      "nagasaki",
+      "Tカード",
+      "県営バス"
+    ],
+    "sample": {
+      "history": [
+        {
+          "processType": 80,
+          "date": "sampleDay2",
+          "balance": 1500,
+          "amount": null,
+          "lineIn": 17,
+          "stationIn": 17,
+          "lineOut": 17,
+          "stationOut": 17,
+          "transactionId": 151
+        },
+        {
+          "processType": 80,
+          "date": "sampleDay2",
+          "balance": 2500,
+          "amount": null,
+          "lineIn": 17,
+          "stationIn": 17,
+          "lineOut": 17,
+          "stationOut": 17,
+          "transactionId": 152
+        },
+        {
+          "processType": 64,
+          "date": "sampleDay3",
+          "balance": 2300,
+          "amount": null,
+          "lineIn": 17,
+          "stationIn": 17,
+          "lineOut": 17,
+          "stationOut": 17,
+          "transactionId": 153
+        }
+      ],
+      "balance": 2300.0,
+      "idm": "01100A9183740114",
+      "type": ""
+    }
+  },
+  "jpOKICA": {
+    "logo": "jpOKICA",
+    "name": "cardList.jpOKICA",
+    "sortName": "cardList.jpOKICA.sortName",
+    "area": "jp",
+    "countryCode": [
+      "jp"
+    ],
+    "prefectures": [
+      "Okinawa"
+    ],
+    "regionOption": null,
+    "description": "cardList.jpOKICA.description",
+    "scannedDescription": "jpIC.scand.description",
+    "searchWords": [
+      "card.OKICA",
+      "おきか",
+      "オキカ",
+      "ゆいレール",
+      "那覇",
+      "琉球"
+    ],
+    "sample": {
+      "history": [
+        {
+          "processType": 1,
+          "processType4": 369164290,
+          "date": "sampleDay2",
+          "balance": 1200,
+          "amount": null,
+          "lineIn": 0,
+          "stationIn": 0,
+          "lineOut": 0,
+          "stationOut": 0,
+          "transactionId": 152
+        },
+        {
+          "processType": 1,
+          "processType4": 134348800,
+          "date": "sampleDay1",
+          "balance": 1500,
+          "amount": null,
+          "lineIn": 0,
+          "stationIn": 0,
+          "lineOut": 0,
+          "stationOut": 0,
+          "transactionId": 151
+        }
+      ],
+      "balance": 1200.0,
+      "idm": "0405820A9A93CDEF",
+      "type": "card.OKICA"
+    }
+  },
+  "jpRapica": {
+    "logo": "jpRapica",
+    "name": "cardList.jpRapica",
+    "sortName": "cardList.jpRapica.sortName",
+    "area": "jp",
+    "countryCode": [
+      "jp"
+    ],
+    "prefectures": [
+      "Kagoshima"
+    ],
+    "regionOption": null,
+    "description": "cardList.jpRapica.description",
+    "scannedDescription": "jpRapica.scand.description",
+    "searchWords": [
+      "locate.prefecture.Kagoshima",
+      "かごしま",
+      "カゴシマ",
+      "鹿児島",
+      "kagoshima",
+      "らぴか",
+      "ラピカ",
+      "Rapica",
+      "いわさき",
+      "いわさきICカード",
+      "市電",
+      "市バス",
+      "南国交通",
+      "JR九州バス"
+    ],
+    "sample": {
+      "history": [
+        {
+          "processType": 65,
+          "processType4": 270435856,
+          "date": "sampleDay3",
+          "balance": 1750,
+          "amount": null,
+          "lineIn": 0,
+          "stationIn": 0,
+          "lineOut": 0,
+          "stationOut": 0,
+          "transactionId": 0
+        },
+        {
+          "processType": 48,
+          "processType4": 270435632,
+          "date": "sampleDay3",
+          "balance": 1910,
+          "amount": null,
+          "lineIn": 0,
+          "stationIn": 0,
+          "lineOut": 0,
+          "stationOut": 0,
+          "transactionId": 0
+        },
+        {
+          "processType": 64,
+          "processType4": 268435456,
+          "date": "sampleDay2",
+          "balance": 2750,
+          "amount": null,
+          "lineIn": 0,
+          "stationIn": 0,
+          "lineOut": 0,
+          "stationOut": 0,
+          "transactionId": 0
+        }
+      ],
+      "balance": 1750.0,
+      "idm": "0102030405060708",
+      "type": ""
+    }
+  },
+  "krOneCard": {
+    "logo": "krOneCard_tmoney",
+    "name": "cardList.krOneCard",
+    "sortName": "cardList.krOneCard.sortName",
+    "area": "kr",
+    "countryCode": [
+      "kr"
+    ],
+    "prefectures": null,
+    "regionOption": null,
+    "description": "cardList.krOneCard.description",
+    "scannedDescription": "",
+    "searchWords": [
+      "info.krOneCard.cardName.t-money",
+      "info.krOneCard.cardName.ezl",
+      "info.krOneCard.cardName.reil_plus",
+      "info.krOneCard.cardName.onepass",
+      "info.krOneCard.cardName.wowpass",
+      "cardList.krOneCard"
+    ],
+    "sample": {
+      "history": [
+        {
+          "processType": 2,
+          "date": "sampleDay2",
+          "balance": 15000,
+          "amount": 10000,
+          "lineIn": 17,
+          "stationIn": 17,
+          "lineOut": 17,
+          "stationOut": 17,
+          "transactionId": 151
+        },
+        {
+          "processType": 1,
+          "date": "sampleDay3",
+          "balance": 10000,
+          "amount": 5000,
+          "lineIn": 17,
+          "stationIn": 17,
+          "lineOut": 17,
+          "stationOut": 17,
+          "transactionId": 152
+        }
+      ],
+      "balance": 10000.0,
+      "idm": "1041014985038535",
+      "type": "card.tmoney"
+    }
+  },
+  "spEZLink": {
+    "logo": "spEZLink",
+    "name": "cardList.spEZLink",
+    "sortName": "cardList.spEZLink",
+    "area": "sg",
+    "countryCode": [
+      "sg"
+    ],
+    "prefectures": null,
+    "regionOption": null,
+    "description": "cardList.spEZLink.description",
+    "scannedDescription": "",
+    "searchWords": [
+      "EZ-Link",
+      "EZLink",
+      "CEPAS"
+    ],
+    "sample": null
+  },
+  "twICash": {
+    "logo": "twICash",
+    "name": "cardList.twICash",
+    "sortName": "cardList.twICash.sortName",
+    "area": "tw",
+    "countryCode": [
+      "tw"
+    ],
+    "prefectures": null,
+    "regionOption": null,
+    "description": "cardList.twICash.description",
+    "scannedDescription": "twICash.scand.description",
+    "searchWords": [
+      "cardList.area.tw",
+      "aijinka",
+      "ㄞˋㄐㄧㄣㄎㄚˇ"
+    ],
+    "sample": {
+      "history": [
+        {
+          "processType": 0,
+          "date": "sampleDay2",
+          "balance": 1000,
+          "amount": 500,
+          "lineIn": 17,
+          "stationIn": 17,
+          "lineOut": 17,
+          "stationOut": 17,
+          "transactionId": 151,
+          "mappingID": "THR"
+        },
+        {
+          "processType": 0,
+          "date": "sampleDay3",
+          "balance": 980,
+          "amount": 20,
+          "lineIn": 17,
+          "stationIn": 17,
+          "lineOut": 17,
+          "stationOut": 17,
+          "transactionId": 152,
+          "mappingID": "TRT"
+        }
+      ],
+      "balance": 980.0,
+      "idm": "7311235747421931",
+      "type": ""
+    }
+  },
+  "usClipper": {
+    "logo": "usClipper",
+    "name": "cardList.usClipper",
+    "sortName": "cardList.usClipper.sortName",
+    "area": "us",
+    "countryCode": [
+      "us"
+    ],
+    "prefectures": [
+      "CA"
+    ],
+    "regionOption": null,
+    "description": "cardList.usClipper.description",
+    "scannedDescription": "",
+    "searchWords": [
+      "clipper",
+      "くりっぱー",
+      "クリッパー",
+      "サンフランシスコ",
+      "san francisco",
+      "bay area",
+      "california",
+      "BART",
+      "Muni",
+      "Caltrain"
+    ],
+    "sample": {
+      "history": [
+        {
+          "processType": 2,
+          "processType4": 262241,
+          "date": "sampleDay3",
+          "balance": 12.5,
+          "amount": -2.85,
+          "lineIn": 0,
+          "stationIn": 0,
+          "lineOut": 0,
+          "stationOut": 0,
+          "transactionId": 2
+        },
+        {
+          "processType": 1,
+          "processType4": 262144,
+          "date": "sampleDay2",
+          "balance": 15.35,
+          "amount": 20.0,
+          "lineIn": 0,
+          "stationIn": 0,
+          "lineOut": 0,
+          "stationOut": 0,
+          "transactionId": 1
+        }
+      ],
+      "balance": 12.5,
+      "idm": "04A1B2C3D4E5F6",
+      "type": ""
+    }
+  }
+}

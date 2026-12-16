@@ -86,5 +86,5 @@ print("KAI parser and reader regression checks passed")
 with tempfile.TemporaryDirectory(prefix='idkai-tests-') as tmp:
     path = Path(tmp)
     (path / 'main.swift').write_text('import Foundation\nstruct ResultHistory:' + model + '\nstruct KAIData {' + parser + reader + checks)
-    subprocess.run(['xcrun', 'swiftc', '-module-cache-path', str(path / 'cache'), str(path / 'main.swift'), '-o', str(path / 'tests')], check=True)
+    subprocess.run(['xcrun', 'swiftc', '-module-cache-path', str(path / 'cache'), str(path / 'main.swift'), str(source / 'CardDefine/CardProtocols.swift'), '-o', str(path / 'tests')], check=True)
     subprocess.run([str(path / 'tests')], check=True)

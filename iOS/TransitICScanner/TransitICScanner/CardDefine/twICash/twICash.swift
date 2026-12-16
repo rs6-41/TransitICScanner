@@ -310,23 +310,24 @@ final class ICash2Reader {
         try await selectAID()
 
         let cardNumberData = try await readDataFreeKey(
-            file: 3,
-            length: 8
+            file: TwICashProtocol.numberPayload[0],
+            length: TwICashProtocol.numberPayload[4]
         )
 
         let cardNumber = cardNumberData.hexString
 
         let balanceData = try await getValueFreeKey(
-            file: 6
+            file: TwICashProtocol.balancePayload[0]
         )
 
         guard balanceData.count == 4 else {
             throw ICash2ReaderError.invalidLength
         }
 
-        let balance =
-            Int32(balanceData[0]) | (Int32(balanceData[1]) << 8) | (Int32(balanceData[2]) << 16)
-            | (Int32(balanceData[3]) << 24)
+        guard let fields = TwICashProtocol.balance(Array(balanceData)) else {
+            throw ICash2ReaderError.invalidLength
+        }
+        let balance = Int32(fields.balance)
 
         let recordsData = try await readRecentRecords()
         let records = parseRecentRecords(recordsData)
@@ -340,16 +341,12 @@ final class ICash2Reader {
 
     private func selectAID() async throws {
         let response = try await transmit(
-            instructionClass: 0x90,
-            instructionCode: 0x5A,
-            p1: 0x00,
-            p2: 0x00,
-            data: Data([
-                0x11,
-                0x87,
-                0x16,
-            ]),
-            expectedResponseLength: 256
+            instructionClass: TwICashProtocol.selectHeader[0],
+            instructionCode: TwICashProtocol.selectHeader[1],
+            p1: TwICashProtocol.selectHeader[2],
+            p2: TwICashProtocol.selectHeader[3],
+            data: Data(TwICashProtocol.selectPayload),
+            expectedResponseLength: TwICashProtocol.selectLe
         )
 
         try checkStatus(response)
@@ -370,12 +367,12 @@ final class ICash2Reader {
         ])
 
         let response = try await transmit(
-            instructionClass: 0x90,
-            instructionCode: 0xBD,
-            p1: 0x00,
-            p2: 0x00,
+            instructionClass: TwICashProtocol.numberHeader[0],
+            instructionCode: TwICashProtocol.numberHeader[1],
+            p1: TwICashProtocol.numberHeader[2],
+            p2: TwICashProtocol.numberHeader[3],
             data: data,
-            expectedResponseLength: 256
+            expectedResponseLength: TwICashProtocol.numberLe
         )
 
         try checkStatus(response)
@@ -395,12 +392,12 @@ final class ICash2Reader {
         ])
 
         let response = try await transmit(
-            instructionClass: 0x90,
-            instructionCode: 0x6C,
-            p1: 0x00,
-            p2: 0x00,
+            instructionClass: TwICashProtocol.balanceHeader[0],
+            instructionCode: TwICashProtocol.balanceHeader[1],
+            p1: TwICashProtocol.balanceHeader[2],
+            p2: TwICashProtocol.balanceHeader[3],
             data: data,
-            expectedResponseLength: 256
+            expectedResponseLength: TwICashProtocol.balanceLe
         )
 
         try checkStatus(response)
@@ -413,23 +410,15 @@ final class ICash2Reader {
     }
 
     private func readRecentRecords() async throws -> Data {
-        let data = Data([
-            0x0D,
-            0x00,
-            0x00,
-            0x00,
-            0x00,
-            0x00,
-            0x00,
-        ])
+        let data = Data(TwICashProtocol.recordsPayload)
 
         var response = try await transmit(
-            instructionClass: 0x90,
-            instructionCode: 0xBB,
-            p1: 0x00,
-            p2: 0x00,
+            instructionClass: TwICashProtocol.recordsHeader[0],
+            instructionCode: TwICashProtocol.recordsHeader[1],
+            p1: TwICashProtocol.recordsHeader[2],
+            p2: TwICashProtocol.recordsHeader[3],
             data: data,
-            expectedResponseLength: 256
+            expectedResponseLength: TwICashProtocol.recordsLe
         )
 
         var result = Data()
@@ -437,12 +426,12 @@ final class ICash2Reader {
 
         while response.statusWord1 == 0x91 && response.statusWord2 == 0xAF {
             response = try await transmit(
-                instructionClass: 0x90,
-                instructionCode: 0xAF,
-                p1: 0x00,
-                p2: 0x00,
+                instructionClass: TwICashProtocol.moreHeader[0],
+                instructionCode: TwICashProtocol.moreHeader[1],
+                p1: TwICashProtocol.moreHeader[2],
+                p2: TwICashProtocol.moreHeader[3],
                 data: Data(),
-                expectedResponseLength: 256
+                expectedResponseLength: TwICashProtocol.moreLe
             )
 
             result.append(response.data)

@@ -1,0 +1,158 @@
+{
+  "cnTunion": {
+    "nameShort": "cnTunion.short",
+    "scanType": "nfc",
+    "pollingOption": "iso14443",
+    "felicaSystemCodes": null,
+    "historyCount": 20,
+    "currencyType": "rmb",
+    "converter": "cnTunion"
+  },
+  "hkOctopus": {
+    "nameShort": "hkOctopus.short",
+    "scanType": "nfc",
+    "pollingOption": "iso18092",
+    "felicaSystemCodes": [
+      "8008"
+    ],
+    "historyCount": 0,
+    "currencyType": "hkd",
+    "converter": "hkOctopus"
+  },
+  "idKAI": {
+    "nameShort": "idKAI.short",
+    "scanType": "nfc",
+    "pollingOption": "iso18092",
+    "felicaSystemCodes": [
+      "90B7"
+    ],
+    "historyCount": 20,
+    "currencyType": "idr",
+    "converter": "idKAI"
+  },
+  "jpDoCard": {
+    "nameShort": "jpDoCard.short",
+    "scanType": "nfc",
+    "pollingOption": "iso18092",
+    "felicaSystemCodes": [
+      "8DB6"
+    ],
+    "historyCount": 20,
+    "currencyType": "jpy",
+    "converter": "jpDoCard"
+  },
+  "jpIC": {
+    "nameShort": "jpIC.short",
+    "scanType": "nfc",
+    "pollingOption": "iso18092",
+    "felicaSystemCodes": [
+      "0003"
+    ],
+    "historyCount": 20,
+    "currencyType": "jpy",
+    "converter": "jpIC"
+  },
+  "jpIC_icsca": {
+    "nameShort": "jpIC_icsca.short",
+    "scanType": "nfc",
+    "pollingOption": "iso18092",
+    "felicaSystemCodes": [
+      "0003"
+    ],
+    "historyCount": 20,
+    "currencyType": "jpy",
+    "converter": "jpIC"
+  },
+  "jpIC_SAPICA": {
+    "nameShort": "jpIC_SAPICA.short",
+    "scanType": "nfc",
+    "pollingOption": "iso18092",
+    "felicaSystemCodes": [
+      "865E"
+    ],
+    "historyCount": 20,
+    "currencyType": "jpy",
+    "converter": "jpIC"
+  },
+  "jpIC_IruCa": {
+    "nameShort": "jpIC_IruCa.short",
+    "scanType": "nfc",
+    "pollingOption": "iso18092",
+    "felicaSystemCodes": [
+      "DE80"
+    ],
+    "historyCount": 20,
+    "currencyType": "jpy",
+    "converter": "jpIC"
+  },
+  "jpNplus": {
+    "nameShort": "jpNplus.short",
+    "scanType": "nfc",
+    "pollingOption": "iso18092",
+    "felicaSystemCodes": [
+      "93EC"
+    ],
+    "historyCount": 20,
+    "currencyType": "jpy",
+    "converter": "jpNplus"
+  },
+  "jpOKICA": {
+    "nameShort": "jpOKICA.short",
+    "scanType": "nfc",
+    "pollingOption": "iso18092",
+    "felicaSystemCodes": [
+      "8FC1"
+    ],
+    "historyCount": 20,
+    "currencyType": "jpy",
+    "converter": "jpOKICA"
+  },
+  "jpRapica": {
+    "nameShort": "jpRapica.short",
+    "scanType": "nfc",
+    "pollingOption": "iso18092",
+    "felicaSystemCodes": [
+      "9481",
+      "8194"
+    ],
+    "historyCount": 16,
+    "currencyType": "jpy",
+    "converter": "jpRapica"
+  },
+  "krOneCard": {
+    "nameShort": "krOneCard.short",
+    "scanType": "nfc",
+    "pollingOption": "iso14443",
+    "felicaSystemCodes": null,
+    "historyCount": 20,
+    "currencyType": "krw",
+    "converter": "krOneCard"
+  },
+  "spEZLink": {
+    "nameShort": "cardList.spEZLink",
+    "scanType": "nfc",
+    "pollingOption": "iso14443",
+    "felicaSystemCodes": null,
+    "historyCount": 32,
+    "currencyType": "sgd",
+    "converter": "spEZLink"
+  },
+  "twICash": {
+    "nameShort": "twICash.short",
+    "scanType": "nfc",
+    "pollingOption": "iso14443",
+    "felicaSystemCodes": null,
+    "historyCount": 20,
+    "currencyType": "ntd",
+    "converter": "twICash"
+  },
+  "usClipper": {
+    "nameShort": "usClipper.short",
+    "scanType": "nfc",
+    "pollingOption": "iso14443",
+    "felicaSystemCodes": null,
+    "historyCount": 20,
+    "currencyType": "usd",
+    "converter": "usClipper"
+  }
+}

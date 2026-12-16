@@ -67,8 +67,8 @@ extension NFCScannerModel {
         guard
             let idBlock = await idKAIReadBlocks(
                 felicaTag,
-                service: Data([0x0B, 0x30]),
-                blocks: [0]
+                service: Data(IdKAIProtocol.identityService),
+                blocks: [UInt8(IdKAIProtocol.identityStart)]
             )?.first
         else {
             Log.debug("KAI: ID ブロック(0x300B)を読めませんでした")
@@ -78,8 +78,8 @@ extension NFCScannerModel {
         guard
             let balanceBlock = await idKAIReadBlocks(
                 felicaTag,
-                service: Data([0x17, 0x10]),
-                blocks: [0]
+                service: Data(IdKAIProtocol.balanceService),
+                blocks: [UInt8(IdKAIProtocol.balanceStart)]
             )?.first
         else {
             Log.debug("KAI: 残高ブロック(0x1017)を読めませんでした")
@@ -88,8 +88,8 @@ extension NFCScannerModel {
 
         let historyBlocks = await idKAIReadHistoryBlocks(
             felicaTag,
-            service: Data([0x0F, 0x20]),
-            maxCount: min(max(count, 0), 20)
+            service: Data(IdKAIProtocol.historyService),
+            maxCount: min(max(count, 0), IdKAIProtocol.historyCount)
         )
 
         guard
@@ -118,8 +118,9 @@ extension NFCScannerModel {
     ) async -> [Data] {
         var blocks: [Data] = []
 
-        for index in 0..<min(max(maxCount, 0), 20) {
-            guard let block = await idKAIReadBlocks(tag, service: service, blocks: [UInt8(index)])?.first else {
+        for index in 0..<min(max(maxCount, 0), IdKAIProtocol.historyCount) {
+            let number = UInt8(IdKAIProtocol.historyStart + index)
+            guard let block = await idKAIReadBlocks(tag, service: service, blocks: [number])?.first else {
                 Log.debug("KAI: 履歴ブロック \(index) 以降は読めないため終了")
                 break
             }
@@ -243,9 +244,10 @@ struct KAIData {
                 .joined()
         }
 
-        let balance = uint32LittleEndian(balanceBlock, offset: 0)
-        let lastTransactionAmount = uint32LittleEndian(balanceBlock, offset: 4)
-        let transactionCounter = uint24BigEndian(balanceBlock, offset: 13)
+        guard let fields = IdKAIProtocol.balance(Array(balanceBlock)) else { return nil }
+        let balance = UInt32(fields.balance)
+        let lastTransactionAmount = UInt32(fields.lastAmount)
+        let transactionCounter = UInt32(fields.counter)
 
         let histories = historyBlocks.compactMap {
             parseHistory($0)
@@ -268,22 +270,13 @@ struct KAIData {
             return nil
         }
 
-        let gateCode = uint16BigEndian(data, offset: 8)
+        guard let fields = IdKAIProtocol.history(Array(data)), fields.gate != 0 else { return nil }
+        let gateCode = UInt16(fields.gate)
+        let processType = UInt8(fields.processType)
+        let sequenceNumber = UInt32(fields.transactionId)
+        let amount = Int64(fields.amount)
 
-        guard gateCode != 0 else {
-            return nil
-        }
-
-        let processType = data[12]
-        let sequenceNumber = uint24BigEndian(data, offset: 13)
-        let rawAmount = Int64(uint32BigEndian(data, offset: 4))
-
-        let amount: Int64 =
-            processType == 1
-            ? rawAmount
-            : -rawAmount
-
-        let date = parseDate(data)
+        let date = parseDate(UInt32(fields.timestamp))
 
         let gateHigh = UInt8((gateCode >> 8) & 0xFF)
         let gateLow = UInt8(gateCode & 0xFF)
@@ -318,8 +311,7 @@ struct KAIData {
         )
     }
 
-    private static func parseDate(_ data: Data) -> DateComponents {
-        let rawTimestamp = uint32BigEndian(data, offset: 0)
+    private static func parseDate(_ rawTimestamp: UInt32) -> DateComponents {
         let epoch2000: TimeInterval = 946_684_800
         let epochTransition: UInt32 = 599_616_000
 
@@ -338,42 +330,5 @@ struct KAIData {
             [.year, .month, .day, .hour, .minute],
             from: date
         )
-    }
-
-    private static func uint16BigEndian(
-        _ data: Data,
-        offset: Int
-    ) -> UInt16 {
-        (UInt16(data[offset]) << 8)
-            | UInt16(data[offset + 1])
-    }
-
-    private static func uint24BigEndian(
-        _ data: Data,
-        offset: Int
-    ) -> UInt32 {
-        (UInt32(data[offset]) << 16)
-            | (UInt32(data[offset + 1]) << 8)
-            | UInt32(data[offset + 2])
-    }
-
-    private static func uint32BigEndian(
-        _ data: Data,
-        offset: Int
-    ) -> UInt32 {
-        (UInt32(data[offset]) << 24)
-            | (UInt32(data[offset + 1]) << 16)
-            | (UInt32(data[offset + 2]) << 8)
-            | UInt32(data[offset + 3])
-    }
-
-    private static func uint32LittleEndian(
-        _ data: Data,
-        offset: Int
-    ) -> UInt32 {
-        UInt32(data[offset])
-            | (UInt32(data[offset + 1]) << 8)
-            | (UInt32(data[offset + 2]) << 16)
-            | (UInt32(data[offset + 3]) << 24)
     }
 }

@@ -77,32 +77,10 @@ extension NFCScannerModel {
 
         await withCheckedContinuation { continuation in
 
-            let serviceCode = Data([0x8F, 0x02])
+            let serviceCode = Data(JpOKICAProtocol.historyService)
 
-            let blockCount = min(
-                max(count, 1),
-                20
-            )
-
-            let blocksPerRead = 10
-
-            let blockLists = stride(
-                from: 0,
-                to: blockCount,
-                by: blocksPerRead
-            ).map { start in
-
-                let end = min(
-                    start + blocksPerRead,
-                    blockCount
-                )
-
-                return (start..<end).map {
-                    Data([
-                        0x80,
-                        UInt8($0),
-                    ])
-                }
+            let blockLists = JpOKICAProtocol.historyBlocks(max(count, 1)).map { chunk in
+                chunk.map { Data($0) }
             }
 
             @MainActor
@@ -217,20 +195,11 @@ extension NFCScannerModel {
             return nil
         }
 
-        let processType4 =
-            (UInt32(bytes[0]) << 24) | (UInt32(bytes[1]) << 16) | (UInt32(bytes[2]) << 8) | UInt32(bytes[3])
-
-        let rawDate =
-            (UInt16(bytes[4]) << 8) | UInt16(bytes[5])
-
-        let year =
-            Int((rawDate >> 9) & 0x7F) + 2000
-
-        let month =
-            Int((rawDate >> 5) & 0x0F)
-
-        let day =
-            Int(rawDate & 0x1F)
+        guard let fields = JpOKICAProtocol.history(bytes) else { return nil }
+        let processType4 = UInt32(fields.processType4)
+        let year = fields.year
+        let month = fields.month
+        let day = fields.day
 
         guard year >= 2000,
             month >= 1,
@@ -241,14 +210,11 @@ extension NFCScannerModel {
             return nil
         }
 
-        let balance =
-            Int(bytes[10]) | (Int(bytes[11]) << 8)
-
-        let transactionId =
-            (Int(bytes[13]) << 8) | Int(bytes[14])
+        let balance = fields.balance
+        let transactionId = fields.transactionId
 
         return ResultHistory(
-            processType: bytes[1],
+            processType: UInt8(fields.processType),
             processType4: processType4,
             date: DateComponents(
                 year: year,
@@ -257,10 +223,10 @@ extension NFCScannerModel {
             ),
             balance: Double(balance),
             amount: nil,
-            lineIn: bytes[6],
-            stationIn: bytes[7],
-            lineOut: bytes[8],
-            stationOut: bytes[9],
+            lineIn: UInt8(fields.lineIn),
+            stationIn: UInt8(fields.stationIn),
+            lineOut: UInt8(fields.lineOut),
+            stationOut: UInt8(fields.stationOut),
             transactionId: transactionId
         )
     }

@@ -60,9 +60,9 @@ struct RapicaAttribute {
 extension NFCScannerModel {
 
     // サービスコードはリトルエンディアンで渡す (例: 008F -> 8F 00)
-    private var rapicaIssueService: Data { Data([0x0B, 0x00]) }
-    private var rapicaAttributeService: Data { Data([0x4B, 0x00]) }
-    private var rapicaHistoryService: Data { Data([0x8F, 0x00]) }
+    private var rapicaIssueService: Data { Data(JpRapicaProtocol.issueService) }
+    private var rapicaAttributeService: Data { Data(JpRapicaProtocol.attributeService) }
+    private var rapicaHistoryService: Data { Data(JpRapicaProtocol.historyService) }
 
     //MARK: スキャン
     func jpRapicaRead(_ felicaTag: any FeliCaTagReading) async -> ScanResult? {
@@ -94,7 +94,9 @@ extension NFCScannerModel {
     // block0: [0]年 [1]月 [2]日 [3]時 [4]分 (すべてバイナリ)
     // block1: [4-5]残額 [6-7]プレミア (ともにBE)
     func rapicaAttribute(_ felicaTag: any FeliCaTagReading) async -> RapicaAttribute? {
-        guard let blocks = await rapicaRead(felicaTag, service: rapicaAttributeService, blockCount: 2),
+        guard let blocks = await rapicaRead(
+            felicaTag, service: rapicaAttributeService, blockCount: JpRapicaProtocol.attributeCount
+        ),
             blocks.count >= 2
         else { return nil }
 
@@ -102,8 +104,9 @@ extension NFCScannerModel {
         let b1 = [UInt8](blocks[1])
         guard b0.count == 16, b1.count == 16 else { return nil }
 
-        let balance = (Int(b1[4]) << 8 | Int(b1[5]))
-        let premium = (Int(b1[6]) << 8 | Int(b1[7]))
+        guard let fields = JpRapicaProtocol.attribute(b1) else { return nil }
+        let balance = fields.balance
+        let premium = fields.premium
 
         let last = DateComponents(
             year: Int(b0[0]) + 2000,
@@ -124,7 +127,7 @@ extension NFCScannerModel {
         count: Int = 16,
         reference: DateComponents
     ) async -> [ResultHistory]? {
-        let blockCount = min(max(count, 1), 16)
+        let blockCount = min(max(count, 1), JpRapicaProtocol.historyCount)
 
         guard
             let blocks = await rapicaRead(
@@ -159,19 +162,11 @@ extension NFCScannerModel {
                 continue
             }
 
-            let dateField =
-                (Int(bytes[0]) << 4)
-                | Int(bytes[1] >> 4)
-
-            let timeField =
-                (Int(bytes[1] & 0x0F) << 8)
-                | Int(bytes[2])
-
-            let month = dateField / 100
-            let day = dateField % 100
-
-            let hour = timeField / 100
-            let minute = timeField % 100
+            guard let fields = JpRapicaProtocol.history(bytes) else { continue }
+            let month = fields.month
+            let day = fields.day
+            let hour = fields.hour
+            let minute = fields.minute
 
             guard
                 (1...12).contains(month),
@@ -182,12 +177,8 @@ extension NFCScannerModel {
                 continue
             }
 
-            let processType = bytes[12]
-
-            let balance = Double(
-                Int(bytes[14]) << 8
-                    | Int(bytes[15])
-            )
+            let processType = UInt8(fields.processType)
+            let balance = Double(fields.balance)
 
             let sortYear =
                 (month * 100 + day) > refMD
@@ -199,11 +190,7 @@ extension NFCScannerModel {
                 continue
             }
 
-            let operatorAndStop =
-                (UInt32(bytes[3]) << 24)
-                | (UInt32(bytes[4]) << 16)
-                | (UInt32(bytes[5]) << 8)
-                | UInt32(bytes[6])
+            let operatorAndStop = UInt32(fields.processType4)
 
             let date = DateComponents(
                 year: sortYear,
@@ -286,7 +273,9 @@ extension NFCScannerModel {
         var issuerKey: String? = nil
         var type: String = ""
 
-        if let blocks = await rapicaRead(felicaTag, service: rapicaIssueService, blockCount: 1),
+        if let blocks = await rapicaRead(
+                felicaTag, service: rapicaIssueService, blockCount: JpRapicaProtocol.issueCount
+            ),
             let data = blocks.first
         {
             let b = [UInt8](data)
@@ -339,7 +328,7 @@ extension NFCScannerModel {
         _ tag: any FeliCaTagReading,
         service: Data,
         blockCount: Int,
-        blocksPerRead: Int = 8
+        blocksPerRead: Int = JpRapicaProtocol.historyBatch
     ) async -> [Data]? {
         var all: [Data] = []
         var start = 0

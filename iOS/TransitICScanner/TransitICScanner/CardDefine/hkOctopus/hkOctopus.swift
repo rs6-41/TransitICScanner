@@ -60,8 +60,8 @@ extension NFCScannerModel {
     func hkOctopusBalance(_ tag: any FeliCaTagReading) async -> Double? {
         await withCheckedContinuation { c in
             tag.readWithoutEncryption(
-                serviceCodeList: [Data([0x17, 0x01])],
-                blockList: [Data([0x80, 0x00])]
+                serviceCodeList: [Data(HkOctopusProtocol.balanceService)],
+                blockList: HkOctopusProtocol.balanceBlocks(1).flatMap { $0 }.map { Data($0) }
             ) { status1, status2, data, error in
 
                 if let error {
@@ -82,11 +82,13 @@ extension NFCScannerModel {
 
                 let b = [UInt8](d)
 
-                let raw =
-                    Int(UInt32(b[0]) << 24) | Int(UInt32(b[1]) << 16) | Int(UInt32(b[2]) << 8) | Int(UInt32(b[3]))
+                guard let fields = HkOctopusProtocol.balance(b) else {
+                    c.resume(returning: nil)
+                    return
+                }
 
                 // Octopus stores the value in 0.1 HKD units and includes the HK$50 deposit.
-                let displayBalance = Double(max(raw - 500, 0)) / 10.0
+                let displayBalance = Double(fields.balanceTenths) / 10.0
 
                 c.resume(returning: displayBalance)
             }

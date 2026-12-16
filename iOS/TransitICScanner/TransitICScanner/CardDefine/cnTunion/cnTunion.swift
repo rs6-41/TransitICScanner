@@ -284,21 +284,10 @@ extension NFCScannerModel {
         fullLog: CNTRunionFullLog
     ) async {
 
-        let aids: [Data] = [
-            Data([
-                0xA0, 0x00, 0x00, 0x06,
-                0x32, 0x01, 0x01, 0x05,
-            ]),
-            Data([
-                0xA0, 0x00, 0x00, 0x06,
-                0x32, 0x01, 0x01, 0x06,
-            ]),
-            Data([
-                0x32, 0x50, 0x41, 0x59,
-                0x2E, 0x53, 0x59, 0x53,
-                0x2E, 0x44, 0x44, 0x46,
-                0x30, 0x31,
-            ]),
+        let aids = [
+            Data(CnTunionProtocol.selectPayload),
+            Data(CnTunionProtocol.alternatePayload),
+            Data(CnTunionProtocol.directoryPayload),
         ]
 
         fullLog.append(
@@ -332,12 +321,12 @@ extension NFCScannerModel {
                 sw2
             ) = await cnTunionSendAPDU(
                 send,
-                ins: 0xA4,
-                p1: 0x04,
-                p2: 0x00,
+                ins: CnTunionProtocol.selectHeader[1],
+                p1: CnTunionProtocol.selectHeader[2],
+                p2: CnTunionProtocol.selectHeader[3],
                 data: aid,
-                le: 256,
-                cla: 0x00,
+                le: CnTunionProtocol.selectLe,
+                cla: CnTunionProtocol.selectHeader[0],
                 fullLog: fullLog
             ),
                 sw1 == 0x90,
@@ -414,7 +403,7 @@ extension NFCScannerModel {
         )
 
         let managementP1 =
-            UInt8(0x80 | 0x17)
+            CnTunionProtocol.managementHeader[2]
 
         Log.debug(
             String(
@@ -438,12 +427,12 @@ extension NFCScannerModel {
             sw2
         ) = await cnTunionSendAPDU(
             send,
-            ins: 0xB0,
+            ins: CnTunionProtocol.managementHeader[1],
             p1: managementP1,
-            p2: 0x00,
+            p2: CnTunionProtocol.managementHeader[3],
             data: Data(),
-            le: 0x3C,
-            cla: 0x00,
+            le: CnTunionProtocol.managementLe,
+            cla: CnTunionProtocol.managementHeader[0],
             fullLog: fullLog
         ) {
 
@@ -469,7 +458,7 @@ extension NFCScannerModel {
         }
 
         let transactionP2 =
-            UInt8((0x18 << 3) | 0x04)
+            CnTunionProtocol.transactionHeader[3]
 
         Log.debug(
             String(
@@ -496,11 +485,11 @@ extension NFCScannerModel {
                     sw2
                 ) = await cnTunionSendAPDU(
                     send,
-                    ins: 0xB2,
+                    ins: CnTunionProtocol.transactionHeader[1],
                     p1: UInt8(record),
                     p2: transactionP2,
-                    le: 256,
-                    cla: 0x00,
+                    le: CnTunionProtocol.transactionLe,
+                    cla: CnTunionProtocol.transactionHeader[0],
                     fullLog: fullLog
                 )
             else {
@@ -542,7 +531,7 @@ extension NFCScannerModel {
         }
 
         let tripP2 =
-            UInt8((0x1E << 3) | 0x04)
+            CnTunionProtocol.tripHeader[3]
 
         Log.debug(
             String(
@@ -569,11 +558,11 @@ extension NFCScannerModel {
                     sw2
                 ) = await cnTunionSendAPDU(
                     send,
-                    ins: 0xB2,
+                    ins: CnTunionProtocol.tripHeader[1],
                     p1: UInt8(record),
                     p2: tripP2,
-                    le: 256,
-                    cla: 0x00,
+                    le: CnTunionProtocol.tripLe,
+                    cla: CnTunionProtocol.tripHeader[0],
                     fullLog: fullLog
                 )
             else {

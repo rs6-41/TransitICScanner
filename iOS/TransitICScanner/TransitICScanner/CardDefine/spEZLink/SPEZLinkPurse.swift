@@ -16,9 +16,9 @@ nonisolated struct SPEZLinkPurse: Equatable {
             canBytes.allSatisfy({ $0 >> 4 <= 9 && $0 & 0x0F <= 9 })
         else { return nil }
 
-        let encodedBalance = Int(bytes[2]) << 16 | Int(bytes[3]) << 8 | Int(bytes[4])
-        let balanceCents = encodedBalance >= 0x800000 ? encodedBalance - 0x1000000 : encodedBalance
+        guard let fields = SpEZLinkProtocol.balance(bytes) else { return nil }
+        let balanceCents = fields.balanceCents
         let can = canBytes.map { String(format: "%02X", $0) }.joined()
-        return Self(balanceCents: balanceCents, can: can, logfileRecordCount: Int(bytes[40]))
+        return Self(balanceCents: balanceCents, can: can, logfileRecordCount: fields.count)
     }
 }

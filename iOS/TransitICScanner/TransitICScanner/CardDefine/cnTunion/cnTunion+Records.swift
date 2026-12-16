@@ -20,12 +20,12 @@ extension NFCScannerModel {
                 sw2
             ) = await cnTunionSendAPDU(
                 tag,
-                ins: 0x5C,
-                p1: 0x00,
-                p2: 0x02,
+                ins: CnTunionProtocol.balanceHeader[1],
+                p1: CnTunionProtocol.balanceHeader[2],
+                p2: CnTunionProtocol.balanceHeader[3],
                 data: Data(),
-                le: 4,
-                cla: 0x80,
+                le: CnTunionProtocol.balanceLe,
+                cla: CnTunionProtocol.balanceHeader[0],
                 fullLog: fullLog
             )
         else {
@@ -371,31 +371,12 @@ extension NFCScannerModel {
                 .joined(separator: " ")
         )
 
-        let transactionSeq =
-            (UInt16(bytes[0]) << 8) | UInt16(bytes[1])
+        guard let fields = CnTunionProtocol.transaction(bytes) else { return [] }
+        let transactionSeq = fields.sequence
+        let processType = UInt8(fields.processType)
+        let amount = Double(fields.amountCents) / 100.0
 
-        let amountRaw =
-            (UInt32(bytes[5]) << 24) | (UInt32(bytes[6]) << 16) | (UInt32(bytes[7]) << 8) | UInt32(bytes[8])
-
-        let processType =
-            bytes[9]
-
-        let amount: Double
-
-        switch processType {
-
-        case 0x01, 0x02:
-
-            amount =
-                Double(amountRaw) / 100.0
-
-        case 0x06, 0x09:
-
-            amount =
-                -Double(amountRaw) / 100.0
-
-        default:
-
+        if ![0x01, 0x02, 0x06, 0x09].contains(processType) {
             Log.debug(
                 "Unknown SFI 0x18 process type:",
                 String(
@@ -403,14 +384,12 @@ extension NFCScannerModel {
                     processType
                 )
             )
-
-            amount = 0.0
         }
 
-        let date =
-            cnTunionDecodeBCDDate(
-                bytes[16...22]
-            )
+        let date = DateComponents(
+            year: fields.year, month: fields.month, day: fields.day,
+            hour: fields.hour, minute: fields.minute, second: fields.second
+        )
 
         Log.debug(
             "T-Union Transaction: " + "seq=\(transactionSeq), " + "type=\(String(format: "%02X", processType)), "
@@ -444,7 +423,7 @@ extension NFCScannerModel {
                 stationOut:
                     0,
                 transactionId:
-                    100000 + Int(transactionSeq)
+                    fields.transactionId
             )
         ]
     }
@@ -478,44 +457,11 @@ extension NFCScannerModel {
                 .joined(separator: " ")
         )
 
-        let processType =
-            bytes[0]
-
-        let amount: Double
-        let balance: Double
-
-        switch processType {
-
-        case 0x04, 0x06:
-
-            let amountRaw =
-                (UInt32(bytes[17]) << 24) | (UInt32(bytes[18]) << 16) | (UInt32(bytes[19]) << 8) | UInt32(bytes[20])
-
-            amount =
-                -Double(amountRaw) / 100.0
-
-            let balanceRaw =
-                (UInt32(bytes[21]) << 24) | (UInt32(bytes[22]) << 16) | (UInt32(bytes[23]) << 8) | UInt32(bytes[24])
-
-            balance =
-                Double(
-                    Int32(bitPattern: balanceRaw)
-                ) / 100.0
-
-        case 0x03:
-
-            amount = 0
-
-            let balanceRaw =
-                (UInt32(bytes[21]) << 24) | (UInt32(bytes[22]) << 16) | (UInt32(bytes[23]) << 8) | UInt32(bytes[24])
-
-            balance =
-                Double(
-                    Int32(bitPattern: balanceRaw)
-                ) / 100.0
-
-        default:
-
+        guard let fields = CnTunionProtocol.trip(bytes) else { return [] }
+        let processType = UInt8(fields.processType)
+        let amount = Double(fields.amountCents) / 100.0
+        let balance = Double(fields.balanceCents) / 100.0
+        if ![0x03, 0x04, 0x06].contains(processType) {
             Log.debug(
                 "Unknown T-Union trip record type:",
                 String(
@@ -535,10 +481,10 @@ extension NFCScannerModel {
             return []
         }
 
-        let date =
-            cnTunionDecodeBCDDate(
-                bytes[25...31]
-            )
+        let date = DateComponents(
+            year: fields.year, month: fields.month, day: fields.day,
+            hour: fields.hour, minute: fields.minute, second: fields.second
+        )
 
         Log.debug(
             "T-Union Trip: " + "type=\(String(format: "%02X", processType)), " + "amount=\(amount), "
@@ -572,7 +518,7 @@ extension NFCScannerModel {
                 stationOut:
                     0,
                 transactionId:
-                    200000 + (Int(bytes[1]) << 8 | Int(bytes[2]))
+                    fields.transactionId
             )
         ]
     }

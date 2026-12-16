@@ -129,7 +129,10 @@ private func spEZLinkResult(using send: APDUSend) async throws -> ScanResult {
     let readError = ReaderError.message(String(localized: "scanner.coreNFC.scanning.error.read"))
     var (data, sw1, sw2) = try await spEZLinkReadPurse(using: send)
     if sw1 != 0x90 {
-        let (_, selectSW1, selectSW2) = try await send(0x00, 0xA4, 0x00, 0x00, Data([0x40, 0x00]), 256)
+        let (_, selectSW1, selectSW2) = try await send(
+            SpEZLinkProtocol.selectHeader[0], SpEZLinkProtocol.selectHeader[1],
+            SpEZLinkProtocol.selectHeader[2], SpEZLinkProtocol.selectHeader[3],
+            Data(SpEZLinkProtocol.selectPayload), SpEZLinkProtocol.selectLe)
         Log.debug(String(format: "EZ-Link SELECT SW=%02X%02X", selectSW1, selectSW2))
         if selectSW1 == 0x6F, selectSW2 == 0 {
             throw SPEZLinkReadError.retryable
@@ -195,14 +198,16 @@ func spEZLinkHistory(
 private func spEZLinkReadPurse(
     using send: APDUSend, payload: Data = Data()
 ) async throws -> (Data, UInt8, UInt8) {
-    let initial = try await send(0x90, 0x32, 0x03, 0x00, payload, 256)
+    let header = payload.isEmpty ? SpEZLinkProtocol.purseHeader : SpEZLinkProtocol.historyHeader
+    let le = payload.isEmpty ? SpEZLinkProtocol.purseLe : SpEZLinkProtocol.historyLe
+    let initial = try await send(header[0], header[1], header[2], header[3], payload, le)
     let (_, sw1, sw2) = initial
     if sw1 == 0x6C, sw2 != 0 {
-        return try await send(0x90, 0x32, 0x03, 0x00, payload, Int(sw2))
+        return try await send(header[0], header[1], header[2], header[3], payload, Int(sw2))
     }
     guard payload.isEmpty, sw1 == 0x67, sw2 == 0 else { return initial }
 
-    let response = try await send(0x90, 0x32, 0x03, 0x00, payload, 80)
+    let response = try await send(header[0], header[1], header[2], header[3], payload, SpEZLinkProtocol.retryLe)
     Log.debug(String(format: "EZ-Link purse Le=80 SW=%02X%02X bytes=%d", response.1, response.2, response.0.count))
     return response
 }

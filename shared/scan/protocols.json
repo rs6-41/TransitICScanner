@@ -1,0 +1,58 @@
+{
+  "jpIC": {
+    "services": {"balance":["008B",0,1,1],"history":["090F",0,20,10]},
+    "records": {
+      "balance":[16,{"balance":"11:2:le"}],
+      "history":[16,{"processType":"1","packedDate":"4:2","lineIn":"6","stationIn":"7","lineOut":"8","stationOut":"9","balance":"10:2:le","transactionId":"13:2"}]
+    }
+  },
+  "jpNplus": {
+    "services":{"balance":["408B",1,1,1],"history":["80CF",0,20,10]},
+    "records":{
+      "balance":[16,{"balance":"5:2:le"}],
+      "history":[16,{"packedDate":"0:2","hour":"2","minute":"3","second":"4","processType":"13","balance":"14:2"}]}
+  },
+  "jpOKICA": {
+    "services":{"history":["028F",0,20,10]},
+    "records":{"history":[16,{"processType4":"0:4","processType":"1","packedDate":"4:2","lineIn":"6","stationIn":"7","lineOut":"8","stationOut":"9","balance":"10:2:le","transactionId":"13:2"}]}
+  },
+  "jpDoCard": {
+    "services":{"history":["010F",0,20,1],"issue":["004B",0,1,1]},
+    "records":{
+      "balance":[16,{"balance":"14:2"}],
+      "history":[16,{"month":"0","day":"1","lineIn":"2","stationIn":"3","dateRaw":"4:2","lineOut":"6","stationOut":"7","transactionId":"11","processType":"12","balance":"14:2"}]}
+  },
+  "jpRapica": {
+    "services":{"issue":["000B",0,1,1],"attribute":["004B",0,2,2],"history":["008F",0,16,8]},
+    "records":{"attribute":[16,{"balance":"4:2","premium":"6:2"}],"history":[16,{"stamp":"0:3","processType4":"3:4","processType":"12","balance":"14:2"}]}
+  },
+  "hkOctopus": {
+    "services":{"balance":["0117",0,1,1]},
+    "records":{"balance":[4,{"raw":"0:4"}]}
+  },
+  "idKAI": {
+    "services":{"identity":["300B",0,1,1],"balance":["1017",0,1,1],"history":["200F",0,20,1]},
+    "records":{"balance":[16,{"balance":"0:4:le","lastAmount":"4:4:le","counter":"13:3"}],"history":[16,{"timestamp":"0:4","rawAmount":"4:4","gate":"8:2","processType":"12","transactionId":"13:3"}]}
+  },
+  "cnTunion": {
+    "commands":{"balance":["805C0002","",4],"select":["00A40400","A000000632010105",256],"alternate":["00A40400","A000000632010106",256],"directory":["00A40400","325041592E5359532E4444463031",256],"management":["00B09700","",60],"transaction":["00B201C4","",256],"trip":["00B201F4","",256]},
+    "records":{"transaction":[23,{"sequence":"0:2","rawAmount":"5:4","processType":"9","year":"16:2:bcd","month":"18:1:bcd","day":"19:1:bcd","hour":"20:1:bcd","minute":"21:1:bcd","second":"22:1:bcd"}],"trip":[48,{"processType":"0","tripId":"1:2","rawAmount":"17:4","balanceCents":"21:4:sbe","year":"25:2:bcd","month":"27:1:bcd","day":"28:1:bcd","hour":"29:1:bcd","minute":"30:1:bcd","second":"31:1:bcd"}]}
+  },
+  "krOneCard": {
+    "commands":{"config":["00A40400","A0000004520001",256],"fallback":["00A40400","D4100000030001",256],"balance":["904C0000","",4],"efTrans":["00A4000C","0003",256],"read":["00B20124","",52]},
+    "records":{"balance":[4,{"balance":"0:4"}],"history":[46,{"processType":"0","balance":"2:4","transactionId":"6:4","amount":"10:4","year":"26:2:bcd","month":"28:1:bcd","day":"29:1:bcd","hour":"30:1:bcd","minute":"31:1:bcd","second":"32:1:bcd"}]}
+  },
+  "twICash": {
+    "commands":{"select":["905A0000","118716",256],"number":["90BD0000","03000000080000",256],"balance":["906C0000","06",256],"records":["90BB0000","0D000000000000",256],"more":["90AF0000","",256]},
+    "records":{"balance":[4,{"balance":"0:4:sle"}],"history":[51,{"year":"4:2:bcd","month":"6:1:bcd","day":"7:1:bcd","hour":"8:1:bcd","minute":"9:1:bcd","second":"10:1:bcd","mappingCode":"19:3","processType":"38","rawAmount":"43:4:bcd"}]}
+  },
+  "usClipper": {
+    "commands":{"select":["905A0000","9011F2",256],"settings":["90F50000","02",256],"readData":["90BD0000","02000000000000",256],"readRecords":["90BB0000","04000000000000",256],"value":["906C0000","02",256],"more":["90AF0000","",256]},
+    "files":{"balance":2,"charge":4,"trip":14,"info":8,"identity":1},
+    "records":{"balance":[20,{"balanceCents":"18:2:sbe"}],"charge":[32,{"agency":"2:2","timestamp":"4:4","amountCents":"14:2"}],"trip":[32,{"agency":"2:2","fareCents":"6:2","entry":"12:4","exit":"16:4","stationIn":"20:2","stationOut":"22:2","route":"28:2","transport":"30:2"}]}
+  },
+  "spEZLink": {
+    "commands":{"select":["00A40000","4000",256],"purse":["90320300","",256],"history":["90320300","00",256],"retry":["90320300","",80]},
+    "records":{"balance":[62,{"balanceCents":"2:3:sbe","count":"40"}],"history":[16,{"processType":"0","amountCents":"1:3:sbe","seconds":"4:4"}]}
+  }
+}

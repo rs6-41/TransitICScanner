@@ -63,7 +63,7 @@ struct ClipperEvent {
 }
 
 private let clipperEpochOffset: TimeInterval = 2_208_988_800  // 1900-01-01 -> 1970-01-01
-private let clipperAID = Data([0x90, 0x11, 0xF2])  // 0x9011F2 (実機ログ: GetApplicationIDs は 90 11 F2 の順)
+private let clipperAID = Data(UsClipperProtocol.selectPayload)  // 0x9011F2 (実機ログ: GetApplicationIDs は 90 11 F2 の順)
 
 private func clipperBe16(_ b: [UInt8], _ o: Int) -> UInt16 {
     (UInt16(b[o]) << 8) | UInt16(b[o + 1])
@@ -174,14 +174,15 @@ extension NFCScannerModel {
         _ send: APDUSend,
         identifier: Data
     ) async -> ScanResult? {
-        guard await clipperCommand(send, ins: 0x5A, data: clipperAID) != nil,
-            let balanceData = await clipperReadFile(send, file: 0x02),
+        guard await clipperCommand(send, ins: UsClipperProtocol.selectHeader[1], data: clipperAID) != nil,
+            let balanceData = await clipperReadFile(send, file: UInt8(UsClipperProtocol.balanceFile)),
             balanceData.count >= 20
         else {
             return nil
         }
 
-        let balanceCents = Int(Int16(bitPattern: clipperBe16([UInt8](balanceData), 18)))
+        guard let fields = UsClipperProtocol.balance(Array(balanceData)) else { return nil }
+        let balanceCents = fields.balanceCents
         let history = await clipperHistory(
             send,
             currentBalanceCents: balanceCents,
@@ -211,16 +212,17 @@ extension NFCScannerModel {
         var events: [ClipperEvent] = []
 
         // チャージ: [2-3]事業者 [4-7]時刻 [8-11]機械ID [14-15]金額(セント)
-        if let data = await clipperReadFile(send, file: 0x04) {
+        if let data = await clipperReadFile(send, file: UInt8(UsClipperProtocol.chargeFile)) {
             for (i, r) in clipperRecords(data).enumerated() {
-                let time = clipperBe32(r, 4)
+                guard let fields = UsClipperProtocol.charge(r) else { continue }
+                let time = UInt32(fields.timestamp)
                 guard time != 0 else { continue }
                 events.append(
                     ClipperEvent(
                         time: time,
                         kind: 0x01,
-                        amountCents: Int(clipperBe16(r, 14)),
-                        agency: clipperBe16(r, 2),
+                        amountCents: fields.amountCents,
+                        agency: UInt16(fields.agency),
                         transport: 0,
                         route: 0,
                         stationIn: 0,
@@ -235,32 +237,32 @@ extension NFCScannerModel {
         // タップオフ有りの交通機関は「入場のみ(仮運賃=最大運賃)」と「出場あり(確定運賃)」の
         // 2レコードが同じ入場時刻で残るため、確定済みがある場合は入場のみ側を除外する
         // トリップ: File 0x0E
-        if let data = await clipperReadFile(send, file: 0x0E) {
+        if let data = await clipperReadFile(send, file: UInt8(UsClipperProtocol.tripFile)) {
             var parsed: [(event: ClipperEvent, hasExit: Bool)] = []
 
             let records = clipperRecords(data).reversed()
 
             for (i, r) in records.enumerated() {
-                guard r.count >= 32 else { continue }
+                guard let fields = UsClipperProtocol.trip(r) else { continue }
 
-                let entry = clipperBe32(r, 12)
-                let exit = clipperBe32(r, 16)
+                let entry = UInt32(fields.entry)
+                let exit = UInt32(fields.exit)
 
                 guard entry != 0 else { continue }
 
-                let agency = clipperBe16(r, 2)
+                let agency = UInt16(fields.agency)
 
                 guard agency != 0 else { continue }
 
                 let event = ClipperEvent(
                     time: entry,
                     kind: 0x02,
-                    amountCents: -Int(clipperBe16(r, 6)),
+                    amountCents: fields.amountCents,
                     agency: agency,
-                    transport: clipperBe16(r, 30),
-                    route: clipperBe16(r, 28),
-                    stationIn: clipperBe16(r, 20),
-                    stationOut: clipperBe16(r, 22),
+                    transport: UInt16(fields.transport),
+                    route: UInt16(fields.route),
+                    stationIn: UInt16(fields.stationIn),
+                    stationOut: UInt16(fields.stationOut),
                     seq: 200_000 + i
                 )
 
@@ -326,14 +328,14 @@ extension NFCScannerModel {
         let uid = identifier.map { String(format: "%02X", $0) }.joined()
 
         var serial: String? = nil
-        if let d = await clipperReadFile(send, file: 0x08), d.count >= 5 {
+        if let d = await clipperReadFile(send, file: UInt8(UsClipperProtocol.infoFile)), d.count >= 5 {
             serial = String(clipperBe32([UInt8](d), 1))
         }
 
         // 日数は暦日そのもの(タイムゾーンなし)なので、UTCで年月日に直してから
         // 端末のタイムゾーンの 0:00 にして Date 化する (日付がずれないように)
         var expiry: Date? = nil
-        if let d = await clipperReadFile(send, file: 0x01), d.count >= 10 {
+        if let d = await clipperReadFile(send, file: UInt8(UsClipperProtocol.identityFile)), d.count >= 10 {
             let days = clipperBe16([UInt8](d), 8)
             let utcDate = Date(timeIntervalSince1970: TimeInterval(days) * 86_400 - clipperEpochOffset)
             var utc = Calendar(identifier: .gregorian)
@@ -381,14 +383,14 @@ extension NFCScannerModel {
         // [ファイル番号][オフセット 3byte][長さ 3byte] (0 = 全体)
         let params = Data([file, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00])
 
-        var order: [UInt8] = [0xBD, 0xBB]
-        if let settings = await clipperCommand(send, ins: 0xF5, data: Data([file])),
+        var order: [UInt8] = [UsClipperProtocol.readDataHeader[1], UsClipperProtocol.readRecordsHeader[1]]
+        if let settings = await clipperCommand(send, ins: UsClipperProtocol.settingsHeader[1], data: Data([file])),
             let type = settings.first
         {
             switch type {
-            case 0x00, 0x01: order = [0xBD]
-            case 0x03, 0x04: order = [0xBB]
-            case 0x02: return await clipperCommand(send, ins: 0x6C, data: Data([file]))
+            case 0x00, 0x01: order = [UsClipperProtocol.readDataHeader[1]]
+            case 0x03, 0x04: order = [UsClipperProtocol.readRecordsHeader[1]]
+            case 0x02: return await clipperCommand(send, ins: UsClipperProtocol.valueHeader[1], data: Data([file]))
             default: break
             }
         }
@@ -438,7 +440,7 @@ extension NFCScannerModel {
             out.append(resp)
 
             if sw2 == 0xAF {
-                code = 0xAF
+                code = UsClipperProtocol.moreHeader[1]
                 payload = Data()
                 continue
             }
