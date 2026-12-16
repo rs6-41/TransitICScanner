@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">TransitICScanner</string>
+    <string name="card_list_jp_ic">交通系ICカード</string>
 </resources>
