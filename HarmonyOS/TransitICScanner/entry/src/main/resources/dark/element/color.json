@@ -1,0 +1,20 @@
+{
+  "color": [
+    {
+      "name": "positive",
+      "value": "#81C784"
+    },
+    {
+      "name": "negative",
+      "value": "#FF8888"
+    },
+    {
+      "name": "balance_text",
+      "value": "#DCEBFF"
+    },
+    {
+      "name": "balance_bg",
+      "value": "#183754"
+    }
+  ]
+}
