@@ -9,6 +9,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.*
 import androidx.compose.ui.res.*
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.tooling.preview.Preview
+import com.rs6apps.TransitICScanner.ui.theme.TransitICScannerTheme
 
 @Composable
 fun CardDetailView(
@@ -25,5 +27,21 @@ fun CardDetailView(
                 modifier = Modifier.toggleable(isFavorite, role = Role.Switch, onValueChange = onFavoriteChange)
             )
         }
+    }
+}
+
+@Preview(name = "Detail (not favorite)", showBackground = true)
+@Composable
+private fun CardDetailViewPreview() {
+    TransitICScannerTheme {
+        CardDetailView(isFavorite = false, onFavoriteChange = {})
+    }
+}
+
+@Preview(name = "Detail (favorite)", showBackground = true)
+@Composable
+private fun CardDetailViewFavoritePreview() {
+    TransitICScannerTheme {
+        CardDetailView(isFavorite = true, onFavoriteChange = {})
     }
 }

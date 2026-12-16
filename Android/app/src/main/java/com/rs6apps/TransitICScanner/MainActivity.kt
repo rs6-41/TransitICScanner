@@ -1,5 +1,6 @@
 package com.rs6apps.TransitICScanner
 
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.*
@@ -47,87 +48,71 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             TransitICScannerTheme {
-                CardList()
+                AppTabs()
             }
         }
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+// スキャンタブの中身。アプリバーは AppTabs が持つ。region が null なら地域一覧、あれば地域のカード一覧。
 @Composable
-fun CardList(modifier: Modifier = Modifier) {
-    var selectedCardId by rememberSaveable { mutableStateOf<String?>(null) }
-    var selectedRegion by rememberSaveable { mutableStateOf<RegionType?>(null) }
+fun CardList(
+    region: RegionList?,
+    onRegionSelected: (RegionType) -> Unit,
+    onCardSelected: (String) -> Unit,
+    modifier: Modifier = Modifier
+) {
     val regionState = rememberLazyListState()
-    val listState = key(selectedRegion) { rememberLazyListState() }
+    val listState = key(region) { rememberLazyListState() }
 
-    val card = relCards.find { it.scanOption.name == selectedCardId }
-    val region = regionLists.find { it.first == selectedRegion }
-
-    val sample = card?.let { it.sample ?: ResultSample(0.0, "0000000000000000", it.displayName(), emptyList()) }
-    if (sample != null) {
-        ResultView(result = sample, onDone = { selectedCardId = null })
-        return
+    when (region) {
+        null -> LazyColumn(modifier = modifier, state = regionState) {
+            // item(key = "currentLocationSection") { }
+            item { SectionTitle(R.string.other_regions) }
+            items(regionLists.filter { !cardsByRegion[it.first].isNullOrEmpty() }, key = { it.first }) { entry ->
+                ListItem(
+                    headlineContent = { Text(stringResource(entry.first.title)) },
+                    leadingContent = { RegionIcon() },
+                    trailingContent = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null) },
+                    modifier = Modifier.clickable { onRegionSelected(entry.first) }
+                )
+            }
+            item { CardNotice() }
+        }
+        else -> RegionCardsContent(
+            region = region,
+            onCardClick = onCardSelected,
+            modifier = modifier,
+            state = listState
+        )
     }
+}
 
-    val goBack: () -> Unit = { selectedRegion = null }
-    BackHandler(enabled = region != null, onBack = goBack)
-
-    Scaffold(
-        modifier = modifier,
-        topBar = {
-            TopAppBar(
-                title = {
-                    Text(
-                        stringResource(region?.first?.title ?: R.string.card_list_title),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                },
-                navigationIcon = {
-                    if (region != null) {
-                        IconButton(onClick = goBack) {
-                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back))
-                        }
-                    }
-                }
-            )
-        }
-    ) { padding ->
-        val content = Modifier.fillMaxSize().padding(padding)
-        when {
-            region == null -> LazyColumn(modifier = content, state = regionState) {
-                // item(key = "currentLocationSection") { }
-                item { SectionTitle(R.string.other_regions) }
-                items(regionLists.filter { !cardsByRegion[it.first].isNullOrEmpty() }, key = { it.first }) { entry ->
-                    ListItem(
-                        headlineContent = { Text(stringResource(entry.first.title)) },
-                        leadingContent = { RegionIcon() },
-                        trailingContent = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null) },
-                        modifier = Modifier.clickable { selectedRegion = entry.first }
-                    )
-                }
-                item { CardNotice() }
-            }
-            else -> LazyColumn(modifier = content, state = listState) {
-                for (section in listOfNotNull(region.first, region.second)) {
-                    val cards = cardsByRegion[section].orEmpty()
-                    if (cards.isEmpty()) continue
-                    if (section == region.second) item { SectionTitle(section.title) }
-                    items(cards, key = { it.scanOption.name }) { item ->
-                        val id = item.scanOption.name
-                        ListItem(
-                            headlineContent = { Text(item.displayName()) },
-                            leadingContent = {
-                                Icon(Icons.Rounded.CreditCard, null, tint = MaterialTheme.colorScheme.primary)
-                            },
-                            modifier = Modifier.clickable { selectedCardId = id }
-                        )
-                    }
-                }
-                item { CardNotice() }
+// 地域別のカード一覧の本体（Scaffold・BackHandler を含まない）。プレビューもこちらを使う。
+@Composable
+internal fun RegionCardsContent(
+    region: RegionList,
+    onCardClick: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    state: LazyListState = rememberLazyListState()
+) {
+    LazyColumn(modifier = modifier, state = state) {
+        for (section in listOfNotNull(region.first, region.second)) {
+            val cards = cardsByRegion[section].orEmpty()
+            if (cards.isEmpty()) continue
+            if (section == region.second) item { SectionTitle(section.title) }
+            items(cards, key = { it.scanOption.name }) { item ->
+                val id = item.scanOption.name
+                ListItem(
+                    headlineContent = { Text(item.displayName()) },
+                    leadingContent = {
+                        Icon(Icons.Rounded.CreditCard, null, tint = MaterialTheme.colorScheme.primary)
+                    },
+                    modifier = Modifier.clickable { onCardClick(id) }
+                )
             }
         }
+        item { CardNotice() }
     }
 }
 
@@ -163,10 +148,48 @@ private fun CardNotice() {
     )
 }
 
-@Preview(showBackground = true)
+@Preview(name = "Card list", showBackground = true)
 @Composable
 fun CardListPreview() {
     TransitICScannerTheme {
-        CardList()
+        CardList(region = null, onRegionSelected = {}, onCardSelected = {})
+    }
+}
+
+@Preview(name = "List parts", showBackground = true)
+@Composable
+private fun CardListPartsPreview() {
+    TransitICScannerTheme {
+        Column {
+            SectionTitle(R.string.other_regions)
+            ListItem(
+                headlineContent = { Text(stringResource(RegionType.eastAsia.title)) },
+                leadingContent = { RegionIcon() },
+                trailingContent = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null) }
+            )
+            CardNotice()
+        }
+    }
+}
+
+@Preview(name = "Region cards: East Asia + Japan local", showBackground = true)
+@Composable
+private fun RegionCardsPreview() {
+    TransitICScannerTheme {
+        RegionCardsContent(
+            region = regionLists.first { it.first == RegionType.eastAsia },
+            onCardClick = {}
+        )
+    }
+}
+
+@Preview(name = "Region cards: South East Asia (dark)", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun RegionCardsDarkPreview() {
+    TransitICScannerTheme(darkTheme = true) {
+        RegionCardsContent(
+            region = regionLists.first { it.first == RegionType.southEastAsia },
+            onCardClick = {}
+        )
     }
 }

@@ -1,5 +1,6 @@
 package com.rs6apps.TransitICScanner
 
+import android.content.res.Configuration
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -15,9 +16,12 @@ import androidx.compose.ui.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.res.*
 import androidx.compose.ui.text.style.*
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.*
+import com.rs6apps.TransitICScanner.ui.theme.TransitICScannerTheme
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import androidx.compose.ui.text.font.FontWeight
 
 private val designs = listOf(
     "Suica" to R.drawable.jpic_suica,
@@ -49,32 +53,27 @@ internal fun ResultSample.historyRows(): List<Pair<ResultHistory, Double?>> {
     }
 }
 
+// 結果画面の表示名の既定値（カードの種類名）。アプリバーのタイトルと入力欄の初期値に使う。
+internal fun ResultSample.displayType(): String = if (type == "card.suica") "Suica" else type
+
+// 戻る操作は BackHandler で扱う。アプリバー（タイトル・戻る・完了）は AppTabs が持つ。
+@Composable
+fun ResultView(result: ResultSample, name: String, onNameChange: (String) -> Unit, onDone: () -> Unit) {
+    BackHandler(onBack = onDone)
+    ResultScreen(result = result, name = name, onNameChange = onNameChange)
+}
+
+// BackHandler・アプリバーを含まない画面本体。プレビューはこちらを使う（BackHandler は Preview 環境に
+// OnBackPressedDispatcherOwner が無く例外になるため）。
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ResultView(result: ResultSample, onDone: () -> Unit) {
-    val type = if (result.type == "card.suica") "Suica" else result.type
-    var name by rememberSaveable(result.idm) { mutableStateOf(type) }
+internal fun ResultScreen(result: ResultSample, name: String, onNameChange: (String) -> Unit) {
+    val type = result.displayType()
     var design by rememberSaveable(result.idm) { mutableIntStateOf(0) }
     var expanded by remember { mutableStateOf(false) }
     val rows = remember(result) { result.historyRows() }
-    BackHandler(onBack = onDone)
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text(name.ifBlank { type }, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                navigationIcon = {
-                    IconButton(onClick = onDone) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.back))
-                    }
-                },
-                actions = {
-                    IconButton(onClick = onDone) {
-                        Icon(Icons.Rounded.Check, stringResource(R.string.result_done))
-                    }
-                }
-            )
-        }
-    ) { padding ->
+    // 外側（AppTabs）の Scaffold がアプリバー分の余白を持つため、ここでは余白を足さない
+    Scaffold(contentWindowInsets = WindowInsets(0, 0, 0, 0)) { padding ->
         LazyColumn(
             modifier = Modifier.padding(padding).imePadding(),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
@@ -83,7 +82,7 @@ fun ResultView(result: ResultSample, onDone: () -> Unit) {
             item {
                 OutlinedTextField(
                     value = name,
-                    onValueChange = { name = it },
+                    onValueChange = onNameChange,
                     label = { Text(stringResource(R.string.result_name)) },
                     placeholder = { Text(type) },
                     singleLine = true,
@@ -97,7 +96,7 @@ fun ResultView(result: ResultSample, onDone: () -> Unit) {
                         leadingContent = { DesignImage(design) },
                         trailingContent = {
                             Row(verticalAlignment = Alignment.CenterVertically) {
-                                Text(designs[design].first)
+                                Text(designs[design].first,style = MaterialTheme.typography.bodyLarge)
                                 Icon(Icons.Rounded.ArrowDropDown, null)
                             }
                         },
@@ -154,7 +153,7 @@ private fun DesignImage(index: Int) {
 @Composable
 private fun InfoLine(label: Int, value: String) {
     Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 12.dp)) {
-        Text(stringResource(label), Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(label), Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant, fontWeight = FontWeight.Bold)
         Text(value)
     }
 }
@@ -183,5 +182,33 @@ private fun HistoryRow(row: ResultHistory, change: Double?) {
             }
         }
         HorizontalDivider()
+    }
+}
+
+@Preview(name = "Result", showBackground = true)
+@Composable
+private fun ResultScreenPreview() {
+    TransitICScannerTheme {
+        ResultScreen(result = requireNotNull(jpIC.sample), name = "Suica", onNameChange = {})
+    }
+}
+
+@Preview(name = "Result (dark)", showBackground = true, uiMode = Configuration.UI_MODE_NIGHT_YES)
+@Composable
+private fun ResultScreenDarkPreview() {
+    TransitICScannerTheme(darkTheme = true) {
+        ResultScreen(result = requireNotNull(jpIC.sample), name = "Suica", onNameChange = {})
+    }
+}
+
+@Preview(name = "History rows", showBackground = true)
+@Composable
+private fun HistoryRowsPreview() {
+    TransitICScannerTheme {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            requireNotNull(jpIC.sample).historyRows().forEach { (row, change) ->
+                HistoryRow(row, change)
+            }
+        }
     }
 }
