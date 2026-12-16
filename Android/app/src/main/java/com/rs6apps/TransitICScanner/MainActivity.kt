@@ -11,12 +11,27 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.*
 import androidx.compose.ui.*
+import androidx.compose.ui.res.*
 import androidx.compose.ui.tooling.preview.*
 import com.rs6apps.TransitICScanner.ui.theme.TransitICScannerTheme
 
 @Composable
 fun CardInfo.displayName(): String = when (name) {
-    "cardList.jpIC" -> androidx.compose.ui.res.stringResource(R.string.card_list_jp_ic)
+    "cardList.jpIC" -> stringResource(R.string.card_list_jp_ic)
+    "cardList.cnTunion" -> stringResource(R.string.card_list_cn_tunion)
+    "cardList.hkOctopus" -> stringResource(R.string.card_list_hk_octopus)
+    "cardList.twICash" -> stringResource(R.string.card_list_tw_icash)
+    "cardList.krOneCard" -> stringResource(R.string.card_list_kr_one_card)
+    "cardList.jpIC_icsca" -> stringResource(R.string.card_list_jp_ic_icsca)
+    "cardList.jpDoCard" -> stringResource(R.string.card_list_jp_do_card)
+    "cardList.jpOKICA" -> stringResource(R.string.card_list_jp_okica)
+    "cardList.jpIC_SAPICA" -> stringResource(R.string.card_list_jp_ic_sapica)
+    "cardList.jpIC_IruCa" -> stringResource(R.string.card_list_jp_ic_iru_ca)
+    "cardList.jpRapica" -> stringResource(R.string.card_list_jp_rapica)
+    "cardList.jpNplus" -> stringResource(R.string.card_list_jp_nplus)
+    "cardList.usClipper" -> stringResource(R.string.card_list_us_clipper)
+    "cardList.idKAI" -> stringResource(R.string.card_list_id_kai)
+    "cardList.spEZLink" -> stringResource(R.string.card_list_sp_ezlink)
     else -> name
 }
 
