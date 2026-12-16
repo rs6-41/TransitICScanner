@@ -42,6 +42,27 @@ fun CardInfo.displayName(): String = when (name) {
     else -> name
 }
 
+/// 短縮名（iOS の localizedString(nameShort) に相当）。キーをそのまま表示せず、リソースに解決する。
+@Composable
+fun CardInfo.shortName(): String = when (scanOption.nameShort) {
+    "jpIC.short" -> stringResource(R.string.short_jp_ic)
+    "jpIC_icsca.short" -> stringResource(R.string.short_jp_ic_icsca)
+    "jpIC_SAPICA.short" -> stringResource(R.string.short_jp_ic_sapica)
+    "jpIC_IruCa.short" -> stringResource(R.string.short_jp_ic_iru_ca)
+    "jpOKICA.short" -> stringResource(R.string.short_jp_okica)
+    "jpRapica.short" -> stringResource(R.string.short_jp_rapica)
+    "jpNplus.short" -> stringResource(R.string.short_jp_nplus)
+    "jpDoCard.short" -> stringResource(R.string.short_jp_do_card)
+    "usClipper.short" -> stringResource(R.string.short_us_clipper)
+    "idKAI.short" -> stringResource(R.string.short_id_kai)
+    "twICash.short" -> stringResource(R.string.short_tw_icash)
+    "cardList.spEZLink" -> stringResource(R.string.short_sp_ezlink)
+    "cnTunion.short" -> stringResource(R.string.short_cn_tunion)
+    "hkOctopus.short" -> stringResource(R.string.short_hk_octopus)
+    "krOneCard.short" -> stringResource(R.string.short_kr_one_card)
+    else -> displayName()
+}
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -60,6 +81,7 @@ fun CardList(
     region: RegionList?,
     onRegionSelected: (RegionType) -> Unit,
     onCardSelected: (String) -> Unit,
+    onSampleSelected: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val regionState = rememberLazyListState()
@@ -82,6 +104,7 @@ fun CardList(
         else -> RegionCardsContent(
             region = region,
             onCardClick = onCardSelected,
+            onSampleClick = onSampleSelected,
             modifier = modifier,
             state = listState
         )
@@ -93,6 +116,7 @@ fun CardList(
 internal fun RegionCardsContent(
     region: RegionList,
     onCardClick: (String) -> Unit,
+    onSampleClick: (String) -> Unit,
     modifier: Modifier = Modifier,
     state: LazyListState = rememberLazyListState()
 ) {
@@ -107,6 +131,11 @@ internal fun RegionCardsContent(
                     headlineContent = { Text(item.displayName()) },
                     leadingContent = {
                         Icon(Icons.Rounded.CreditCard, null, tint = MaterialTheme.colorScheme.primary)
+                    },
+                    trailingContent = {
+                        IconButton(onClick = { onSampleClick(id) }) {
+                            Icon(Icons.Rounded.Science, contentDescription = stringResource(R.string.show_sample))
+                        }
                     },
                     modifier = Modifier.clickable { onCardClick(id) }
                 )
@@ -152,7 +181,7 @@ private fun CardNotice() {
 @Composable
 fun CardListPreview() {
     TransitICScannerTheme {
-        CardList(region = null, onRegionSelected = {}, onCardSelected = {})
+        CardList(region = null, onRegionSelected = {}, onCardSelected = {}, onSampleSelected = {})
     }
 }
 
@@ -178,7 +207,8 @@ private fun RegionCardsPreview() {
     TransitICScannerTheme {
         RegionCardsContent(
             region = regionLists.first { it.first == RegionType.eastAsia },
-            onCardClick = {}
+            onCardClick = {},
+            onSampleClick = {}
         )
     }
 }
@@ -189,7 +219,8 @@ private fun RegionCardsDarkPreview() {
     TransitICScannerTheme(darkTheme = true) {
         RegionCardsContent(
             region = regionLists.first { it.first == RegionType.southEastAsia },
-            onCardClick = {}
+            onCardClick = {},
+            onSampleClick = {}
         )
     }
 }
