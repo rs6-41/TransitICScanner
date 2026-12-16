@@ -20,9 +20,9 @@ const regions: Region[] = [
   { id: RegionType.northAmerica, title: $r('app.string.region_north_america') }
 ]
 
-@Entry
+// スキャンタブの中身（旧 pages/Index）。カード一覧から結果画面へ NavPathStack で遷移する。
 @Component
-struct Index {
+export struct CardListTab {
   private stack: NavPathStack = new NavPathStack()
 
   showResult(card: CardInfo): void {
