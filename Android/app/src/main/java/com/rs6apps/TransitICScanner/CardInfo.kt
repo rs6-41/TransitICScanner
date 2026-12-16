@@ -21,7 +21,6 @@ data class CardInfo(
 typealias AnyView = @Composable () -> Unit
 
 enum class AreaType { jp, cn, hk, tw, kr, us, id, sg }
-enum class RegionType { eastAsia, southEastAsia }
 enum class CardID {
     jpIC,
     cnTunion,

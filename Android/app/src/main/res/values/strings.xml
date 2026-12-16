@@ -15,4 +15,13 @@
     <string name="card_list_us_clipper">Clipper</string>
     <string name="card_list_id_kai">Kartu Multi Trip</string>
     <string name="card_list_sp_ezlink">EZ-Link</string>
+    <string name="other_regions">他の地域</string>
+    <string name="region_east_asia">東アジア</string>
+    <string name="region_japan_local">日本（地方）</string>
+    <string name="region_south_east_asia">東南アジア</string>
+    <string name="region_north_america">北アメリカ</string>
+    <string name="card_list_notice">各ブランドは本アプリの提携・承認関係にありません。\nスキャン結果は参考用です。</string>
+    <string name="card_list_title">交通カード</string>
+    <string name="favorite">お気に入り</string>
+    <string name="back">戻る</string>
 </resources>
