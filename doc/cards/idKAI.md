@@ -1,8 +1,7 @@
 # KAI Commuter（Kartu Multi Trip / KMT）
 
-インドネシア・ジャカルタのKAI Commuterが発行する交通ICカード。アプリ内のカードIDは`idKAI`、表示名は`Kartu Multi Trip`。
-
-本書は2026年11月13日時点の作業ツリーにある実装を整理したものであり、発行者の公式仕様書ではない。バイトの意味・取引分類・日時補正は現在のコードの解釈を記載する。実カードでの動作検証は本書作成時には行っていない。
+インドネシア・ジャカルタのKAI Commuterが発行する交通ICカード「Kartu Multi Trip」。
+アプリ内のカードIDは`idKAI`、表示名は`Kartu Multi Trip`。
 
 ## 対応範囲
 
