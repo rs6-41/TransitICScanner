@@ -1,4 +1,4 @@
-中国の交通系ICカード「T-Union」で使用されるICカードフォーマット。  
+中国の交通系ICカード規格「交通連合（China T-union）」で使用されるICカードフォーマット。中華人民共和国交通運輸部によって導入された。  
 T-Unionは中国の都市間・地域間の交通ICカード相互利用を目的とした規格で、交通系ICカードとしてISO 14443系のICカードを使用する。
 
 ## カード内容
@@ -683,6 +683,8 @@ graph LR;
     I --> Z;
 ```
 
+## 要検証項目
+- Octopus・マカオパスでは、異なる通貨単位の両替機能を持ち、レート情報が格納されている。実カードを入手して仕様を検証する必要がある。
 
 ## 参考文献
 - [SocialSisterYi/T-Union_Master](https://github.com/SocialSisterYi/T-Union_Master/blob/main/docs/card_data_format.md)
